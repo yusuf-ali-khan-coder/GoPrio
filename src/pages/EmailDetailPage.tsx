@@ -82,8 +82,22 @@ const SectionCard: React.FC<SectionCardProps> = ({
 
 function renderContact(item: string | ContactDetailItem): string {
   if (typeof item === 'string') return item;
+  const record = item as Record<string, unknown>;
+  const groups: string[] = [];
+  for (const [label, key] of [
+    ['Email', 'emails'],
+    ['Phone', 'phones'],
+    ['URL', 'urls'],
+    ['Address', 'addresses'],
+  ] as const) {
+    const val = record[key];
+    if (Array.isArray(val) && val.length > 0) {
+      groups.push(`${label}: ${val.map(String).join(', ')}`);
+    }
+  }
+  if (groups.length > 0) return groups.join(' · ');
   const parts = [item.name, item.label || item.type, item.email, item.phone, item.value].filter(Boolean);
-  return parts.join(' · ') || 'Contact detail';
+  return parts.join(' · ') || '';
 }
 
 export const EmailDetailPage: React.FC = () => {
@@ -359,17 +373,22 @@ export const EmailDetailPage: React.FC = () => {
 
                 <div>
                   <p className="mb-1.5 font-semibold text-slate-700 dark:text-slate-200">Contact Information</p>
-                  {analysis.extractedContactDetails.length > 0 ? (
-                    <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                      {analysis.extractedContactDetails.map((c, idx) => (
-                        <li key={idx} className="rounded-lg bg-slate-50 px-2.5 py-1.5 dark:bg-white/[0.03]">
-                          {renderContact(c)}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-slate-400">None extracted</p>
-                  )}
+                  {(() => {
+                    const rendered = analysis.extractedContactDetails
+                      .map((c) => renderContact(c))
+                      .filter(Boolean);
+                    return rendered.length > 0 ? (
+                      <ul className="space-y-1 text-slate-600 dark:text-slate-300">
+                        {rendered.map((text, idx) => (
+                          <li key={idx} className="rounded-lg bg-slate-50 px-2.5 py-1.5 dark:bg-white/[0.03]">
+                            {text}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-slate-400">None extracted</p>
+                    );
+                  })()}
                 </div>
               </div>
             ) : (
