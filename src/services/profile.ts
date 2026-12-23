@@ -68,7 +68,7 @@ export async function loadUserProfile(user: User): Promise<ProfileResult> {
     const { data, error } = await supabase
       .from(PROFILES_TABLE)
       .select('*')
-      .eq('id', user.id)
+      .eq('user_id', user.id)
       .maybeSingle();
 
     if (error) {
@@ -161,7 +161,7 @@ export async function saveUserProfile(
   try {
     const { error: tableError } = await supabase.from(PROFILES_TABLE).upsert(
       {
-        id: user.id,
+        user_id: user.id,
         full_name: payload.fullName,
         current_role: payload.currentRole,
         background: payload.background,
@@ -173,7 +173,7 @@ export async function saveUserProfile(
         onboarding_completed: payload.onboardingCompleted,
         updated_at: timestamp,
       },
-      { onConflict: 'id' }
+      { onConflict: 'user_id' }
     );
 
     if (tableError) {

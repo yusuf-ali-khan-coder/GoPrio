@@ -105,18 +105,13 @@ export const ProfilePage: React.FC = () => {
             Profile &amp; Goals
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Manage the personal context GoPrio uses to evaluate goal relevance and interest match.
+            Manage the personal context saved to your account for goal relevance and interest match scoring.
           </p>
         </div>
         <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-400">
           Storage: {profileSource === 'profiles_table' ? 'Supabase profiles table' : 'Supabase Auth metadata'}
         </span>
       </div>
-
-      <InfoBanner
-        title="Dynamic n8n Profile Sync Pending"
-        description="The existing n8n workflow currently uses a hardcoded demonstration User Profile node. Updating your profile here saves it to your authenticated Supabase account and prepares it for future dynamic workflow lookup."
-      />
 
       {profileWarning && (
         <InfoBanner title="Profile Table Notice" description={profileWarning} />
