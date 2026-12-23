@@ -38,7 +38,7 @@ const TagInput: React.FC<TagInputProps> = ({ label, placeholder, values, onChang
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-medium text-slate-300">{label}</label>
+      <label className="block text-xs font-medium text-neutral-300">{label}</label>
       <div className="flex gap-2">
         <input
           type="text"
@@ -67,13 +67,13 @@ const TagInput: React.FC<TagInputProps> = ({ label, placeholder, values, onChang
           {values.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#333333] bg-[#242424] px-2.5 py-1 text-xs font-medium text-[#E5E5E5]"
             >
               {item}
               <button
                 type="button"
                 onClick={() => onChange(values.filter((v) => v !== item))}
-                className="text-violet-300 hover:text-white"
+                className="text-[#E5E5E5] hover:text-white"
                 aria-label={`Remove ${item}`}
               >
                 <X className="h-3 w-3" />
@@ -84,7 +84,7 @@ const TagInput: React.FC<TagInputProps> = ({ label, placeholder, values, onChang
       )}
       {suggestions && suggestions.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[11px] text-slate-500">Examples:</span>
+          <span className="text-[11px] text-neutral-500">Examples:</span>
           {suggestions
             .filter((s) => !values.includes(s))
             .map((s) => (
@@ -92,7 +92,7 @@ const TagInput: React.FC<TagInputProps> = ({ label, placeholder, values, onChang
                 key={s}
                 type="button"
                 onClick={() => addValue(s)}
-                className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] text-slate-400 transition-colors hover:border-blue-500/40 hover:text-blue-300"
+                className="rounded-md border border-[#333333] bg-[#1A1A1A] px-2 py-0.5 text-[11px] text-neutral-400 transition-colors hover:border-[#333333] hover:text-[#E5E5E5]"
               >
                 + {s}
               </button>
@@ -157,7 +157,7 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#050814] text-slate-100">
+    <div className="relative flex min-h-screen flex-col bg-[#000000] text-neutral-100">
       <div className="pointer-events-none fixed inset-0 bg-subtle-grid opacity-30" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-5">
@@ -165,7 +165,7 @@ export const OnboardingPage: React.FC = () => {
         <button
           type="button"
           onClick={() => handleFinish(true)}
-          className="text-xs font-medium text-slate-400 transition-colors hover:text-white"
+          className="text-xs font-medium text-neutral-400 transition-colors hover:text-white"
         >
           Skip for now
         </button>
@@ -174,15 +174,15 @@ export const OnboardingPage: React.FC = () => {
       <main className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 pb-12 pt-4">
         <div className="mb-6">
           <div className="mb-3 flex items-center justify-between text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium text-blue-400">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#E5E5E5]">
               <Sparkles className="h-3.5 w-3.5" />
               Step {step} of {STEPS.length}
             </span>
-            <span className="text-slate-400">{progress}% complete</span>
+            <span className="text-neutral-400">{progress}% complete</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242424]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500 transition-all duration-300"
+              className="h-full rounded-full bg-[#FFFFFF] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -199,10 +199,10 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => setStep(s.id)}
                   className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-violet-500/50 bg-violet-500/15 text-white'
+                      ? 'border-[#333333] bg-[#242424] text-white'
                       : done
-                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                      : 'border-white/[0.07] bg-white/[0.02] text-slate-500'
+                      ? 'border-[#333333] bg-[#242424] text-[#E5E5E5]'
+                      : 'border-[#333333] bg-[#1A1A1A] text-neutral-500'
                   }`}
                 >
                   {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Icon className="h-3.5 w-3.5" />}
@@ -220,17 +220,17 @@ export const OnboardingPage: React.FC = () => {
           />
         </div>
 
-        <div className="rounded-2xl border border-white/[0.09] bg-[#0B1120]/95 p-6 shadow-2xl sm:p-8">
+        <div className="rounded-2xl border border-[#333333] bg-[#141414]/95 p-6 shadow-2xl sm:p-8">
           {step === 1 && (
             <div className="space-y-5 animate-fade-in">
               <div>
                 <h1 className="text-xl font-bold text-white">Tell GoPrio about yourself</h1>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-neutral-400">
                   Personal context helps distinguish high-value messages from routine noise.
                 </p>
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">Full name</label>
+                <label className="mb-1.5 block text-xs font-medium text-neutral-300">Full name</label>
                 <input
                   type="text"
                   value={form.fullName}
@@ -240,7 +240,7 @@ export const OnboardingPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">Current role</label>
+                <label className="mb-1.5 block text-xs font-medium text-neutral-300">Current role</label>
                 <input
                   type="text"
                   value={form.currentRole}
@@ -250,7 +250,7 @@ export const OnboardingPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label className="mb-1.5 block text-xs font-medium text-neutral-300">
                   Educational or professional background
                 </label>
                 <textarea
@@ -268,12 +268,12 @@ export const OnboardingPage: React.FC = () => {
             <div className="space-y-5 animate-fade-in">
               <div>
                 <h1 className="text-xl font-bold text-white">Define your career direction</h1>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-neutral-400">
                   GoPrio weights Goal Relevance at 40% and Interest Match at 10% in priority scoring.
                 </p>
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">Career goal</label>
+                <label className="mb-1.5 block text-xs font-medium text-neutral-300">Career goal</label>
                 <textarea
                   rows={3}
                   value={form.careerGoal}
@@ -303,7 +303,7 @@ export const OnboardingPage: React.FC = () => {
             <div className="space-y-5 animate-fade-in">
               <div>
                 <h1 className="text-xl font-bold text-white">Set objectives &amp; preferred opportunities</h1>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-neutral-400">
                   You can update all of these anytime from Profile &amp; Goals.
                 </p>
               </div>
@@ -324,7 +324,7 @@ export const OnboardingPage: React.FC = () => {
             </div>
           )}
 
-          <div className="mt-8 flex items-center justify-between border-t border-white/[0.07] pt-5">
+          <div className="mt-8 flex items-center justify-between border-t border-[#333333] pt-5">
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(1, s - 1))}

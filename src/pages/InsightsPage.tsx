@@ -19,11 +19,11 @@ import { ChartCard } from '../components/common/ChartCard';
 import { EmptyState, ErrorBanner, LoadingSkeleton } from '../components/common/States';
 
 const CHART_TOOLTIP_STYLE = {
-  backgroundColor: '#0D1426',
+  backgroundColor: '#1A1A1A',
   border: '1px solid rgba(255,255,255,0.1)',
   borderRadius: 12,
   fontSize: 12,
-  color: '#F1F5F9',
+  color: '#FFFFFF',
 };
 
 function countBy(values: Array<string | null | undefined>): Array<{ name: string; count: number }> {
@@ -63,10 +63,10 @@ export const InsightsPage: React.FC = () => {
 
   const priorityData = useMemo(
     () => [
-      { name: 'Critical', value: metrics.criticalCount, color: '#EF4444' },
-      { name: 'High', value: metrics.highCount, color: '#F97316' },
-      { name: 'Medium', value: metrics.mediumCount, color: '#EAB308' },
-      { name: 'Low', value: metrics.lowCount, color: '#22C55E' },
+      { name: 'Critical', value: metrics.criticalCount, color: '#FFFFFF' },
+      { name: 'High', value: metrics.highCount, color: '#B3B3B3' },
+      { name: 'Medium', value: metrics.mediumCount, color: '#737373' },
+      { name: 'Low', value: metrics.lowCount, color: '#4A4A4A' },
     ],
     [metrics]
   );
@@ -81,10 +81,10 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
           Insights &amp; Analytics
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
           Dynamic visualizations calculated from your stored Supabase email and analysis tables.
         </p>
       </div>
@@ -106,41 +106,41 @@ export const InsightsPage: React.FC = () => {
           {/* Quick Ratio Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="gp-card p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-[#B3B3B3]">
                 Action Required Share
               </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              <p className="mt-2 text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
                 {metrics.totalEmails > 0
                   ? `${Math.round((metrics.actionRequiredCount / metrics.totalEmails) * 100)}%`
                   : '—'}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-neutral-500 dark:text-[#B3B3B3]">
                 {metrics.actionRequiredCount} of {metrics.totalEmails} emails
               </p>
             </div>
             <div className="gp-card p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-[#B3B3B3]">
                 Goal-Relevant Share
               </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              <p className="mt-2 text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
                 {metrics.totalEmails > 0
                   ? `${Math.round((metrics.goalRelevantCount / metrics.totalEmails) * 100)}%`
                   : '—'}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-neutral-500 dark:text-[#B3B3B3]">
                 {metrics.goalRelevantCount} matching career goals
               </p>
             </div>
             <div className="gp-card p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-[#B3B3B3]">
                 Human Review Flagged
               </p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              <p className="mt-2 text-2xl font-bold tabular-nums text-neutral-900 dark:text-white">
                 {metrics.totalEmails > 0
                   ? `${Math.round((metrics.pendingHumanReviewCount / metrics.totalEmails) * 100)}%`
                   : '—'}
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-neutral-500 dark:text-[#B3B3B3]">
                 {metrics.pendingHumanReviewCount} requiring review
               </p>
             </div>
@@ -160,18 +160,18 @@ export const InsightsPage: React.FC = () => {
                     <AreaChart data={volumeByDate}>
                       <defs>
                         <linearGradient id="gpVolGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.35} />
-                          <stop offset="95%" stopColor="#7C3AED" stopOpacity={0} />
+                          <stop offset="5%" stopColor="#FFFFFF" stopOpacity={0.35} />
+                          <stop offset="95%" stopColor="#D4D4D4" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                      <XAxis dataKey="date" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <XAxis dataKey="date" tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                       <Area
                         type="monotone"
                         dataKey="count"
-                        stroke="#6366F1"
+                        stroke="#FFFFFF"
                         strokeWidth={2}
                         fill="url(#gpVolGrad)"
                       />
@@ -218,10 +218,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={categoryData} layout="vertical" margin={{ left: 10 }}>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#7C3AED" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="count" fill="#D4D4D4" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -235,10 +235,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={departmentData} layout="vertical" margin={{ left: 10 }}>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#3B82F6" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="count" fill="#FFFFFF" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -252,10 +252,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={urgencyData}>
-                      <XAxis dataKey="name" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <XAxis dataKey="name" tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#06B6D4" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="count" fill="#999999" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

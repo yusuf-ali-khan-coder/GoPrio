@@ -11,12 +11,12 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
   if (!configured) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#060A16] px-6 text-center text-slate-100">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0A0A0A] px-6 text-center text-neutral-100">
         <GoPrioLogo size="lg" showTagline />
-        <div className="mt-8 max-w-md rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6">
-          <ShieldAlert className="mx-auto h-8 w-8 text-amber-400" />
+        <div className="mt-8 max-w-md rounded-2xl border border-[#333333] bg-[#242424] p-6">
+          <ShieldAlert className="mx-auto h-8 w-8 text-[#E5E5E5]" />
           <h1 className="mt-3 text-lg font-semibold text-white">Supabase Configuration Required</h1>
-          <p className="mt-2 text-xs leading-relaxed text-amber-100/80">
+          <p className="mt-2 text-xs leading-relaxed text-[#E5E5E5]">
             Protected routes require real Supabase authentication. Add{' '}
             <code className="rounded bg-black/30 px-1.5 py-0.5 text-[11px]">VITE_SUPABASE_URL</code>{' '}
             and{' '}
@@ -41,10 +41,10 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#060A16] text-slate-300">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0A0A0A] text-neutral-300">
         <GoPrioLogo size="md" />
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin text-violet-400" />
+        <div className="flex items-center gap-2 text-xs text-neutral-400">
+          <Loader2 className="h-4 w-4 animate-spin text-[#E5E5E5]" />
           Verifying your session…
         </div>
       </div>

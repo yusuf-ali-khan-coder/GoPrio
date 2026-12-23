@@ -67,19 +67,19 @@ export const SignupPage: React.FC = () => {
       title="Create your GoPrio account"
       subtitle="Start with your goals so GoPrio knows what matters most in your inbox."
       footer={
-        <p className="text-center text-xs text-slate-400">
+        <p className="text-center text-xs text-neutral-400">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-blue-400 hover:text-blue-300">
+          <Link to="/login" className="font-semibold text-[#E5E5E5] hover:text-[#E5E5E5]">
             Sign in
           </Link>
         </p>
       }
     >
       {confirmationSent ? (
-        <div className="space-y-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
-          <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-400" />
+        <div className="space-y-4 rounded-xl border border-[#333333] bg-[#242424] p-5 text-center">
+          <CheckCircle2 className="mx-auto h-9 w-9 text-[#E5E5E5]" />
           <h2 className="text-base font-semibold text-white">Check your email</h2>
-          <p className="text-xs leading-relaxed text-emerald-100/80">
+          <p className="text-xs leading-relaxed text-[#E5E5E5]">
             We sent a confirmation link to <span className="font-semibold text-white">{email}</span>.
             Confirm your email address and sign in to complete onboarding.
           </p>
@@ -90,8 +90,8 @@ export const SignupPage: React.FC = () => {
       ) : (
         <>
           {!configured && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#333333] bg-[#242424] p-3 text-xs text-[#E5E5E5]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
               <span>
                 Supabase is not configured yet. Add{' '}
                 <code className="font-mono">VITE_SUPABASE_URL</code> and{' '}
@@ -102,19 +102,19 @@ export const SignupPage: React.FC = () => {
           )}
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#333333] bg-[#242424] p-3 text-xs text-[#E5E5E5]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div>
-              <label htmlFor="signup-name" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="signup-name" className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Full name
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
                 <input
                   id="signup-name"
                   type="text"
@@ -129,11 +129,11 @@ export const SignupPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="signup-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="signup-email" className="mb-1.5 block text-xs font-medium text-neutral-300">
                 Email address
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
                 <input
                   id="signup-email"
                   type="email"
@@ -149,11 +149,11 @@ export const SignupPage: React.FC = () => {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="signup-password" className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label htmlFor="signup-password" className="mb-1.5 block text-xs font-medium text-neutral-300">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
                   <input
                     id="signup-password"
                     type="password"
@@ -168,11 +168,11 @@ export const SignupPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="signup-confirm" className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label htmlFor="signup-confirm" className="mb-1.5 block text-xs font-medium text-neutral-300">
                   Confirm password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
                   <input
                     id="signup-confirm"
                     type="password"

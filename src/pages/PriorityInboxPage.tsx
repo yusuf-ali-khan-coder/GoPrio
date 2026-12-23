@@ -107,14 +107,14 @@ export const PriorityInboxPage: React.FC = () => {
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
             Priority Inbox
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
             Emails ranked by AI priority score (Critical 80–100, High 60–79, Medium 40–59, Low 0–39).
           </p>
         </div>
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+        <span className="text-xs font-medium text-neutral-500 dark:text-[#B3B3B3] tabular-nums">
           {filtered.length} matching email{filtered.length === 1 ? '' : 's'}
         </span>
       </div>
@@ -208,8 +208,8 @@ export const PriorityInboxPage: React.FC = () => {
               }}
               className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 chip.active
-                  ? 'border-violet-500/50 bg-violet-500/15 text-violet-600 dark:text-violet-200'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-400 dark:hover:text-slate-200'
+                  ? 'border-[#333333] bg-[#242424] text-[#FFFFFF] dark:text-[#E5E5E5]'
+                  : 'border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-300 dark:border-[#333333] dark:bg-[#1A1A1A] dark:text-[#B3B3B3] dark:hover:text-neutral-200'
               }`}
             >
               {chip.label}
@@ -219,7 +219,7 @@ export const PriorityInboxPage: React.FC = () => {
           <button
             type="button"
             onClick={resetFilters}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-[#B3B3B3] dark:hover:bg-[#2A2A2A] dark:hover:text-white"
           >
             <RotateCcw className="h-3 w-3" />
             Reset
@@ -253,7 +253,7 @@ export const PriorityInboxPage: React.FC = () => {
 
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-neutral-500 dark:text-[#B3B3B3]">
                 Page {safePage} of {totalPages}
               </span>
               <div className="flex gap-2">

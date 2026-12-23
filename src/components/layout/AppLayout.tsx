@@ -8,7 +8,7 @@ export const AppLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-surface-canvas text-slate-900 dark:text-slate-100">
+    <div className="flex min-h-screen bg-surface-canvas text-neutral-900 dark:text-[#FFFFFF]">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((v) => !v)}

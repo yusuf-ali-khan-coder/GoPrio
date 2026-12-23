@@ -60,48 +60,48 @@ export function getPriorityStyles(label: PriorityLabel | null): {
   switch (label) {
     case 'Critical':
       return {
-        badge: 'bg-red-500/15 text-red-400 border-red-500/30 dark:bg-red-500/15 dark:text-red-300',
-        dot: 'bg-red-500',
-        text: 'text-red-500 dark:text-red-400',
-        bar: 'bg-red-500',
-        ring: 'ring-red-500/30',
-        hex: '#EF4444',
+        badge: 'bg-neutral-900 text-white border-neutral-900 dark:bg-[#FFFFFF] dark:text-[#000000] dark:border-[#FFFFFF]',
+        dot: 'bg-white dark:bg-[#000000]',
+        text: 'text-neutral-900 dark:text-[#FFFFFF]',
+        bar: 'bg-neutral-900 dark:bg-[#FFFFFF]',
+        ring: 'ring-white/30',
+        hex: '#FFFFFF',
       };
     case 'High':
       return {
-        badge: 'bg-orange-500/15 text-orange-500 border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300',
-        dot: 'bg-orange-500',
-        text: 'text-orange-500 dark:text-orange-400',
-        bar: 'bg-orange-500',
-        ring: 'ring-orange-500/30',
-        hex: '#F97316',
+        badge: 'bg-neutral-200 text-neutral-900 border-neutral-400 dark:bg-[#2E2E2E] dark:text-[#FFFFFF] dark:border-[#666666]',
+        dot: 'bg-neutral-700 dark:bg-[#D4D4D4]',
+        text: 'text-neutral-800 dark:text-[#E5E5E5]',
+        bar: 'bg-neutral-700 dark:bg-[#D4D4D4]',
+        ring: 'ring-white/20',
+        hex: '#B3B3B3',
       };
     case 'Medium':
       return {
-        badge: 'bg-yellow-500/15 text-yellow-600 border-yellow-500/30 dark:bg-yellow-500/15 dark:text-yellow-300',
-        dot: 'bg-yellow-500',
-        text: 'text-yellow-600 dark:text-yellow-400',
-        bar: 'bg-yellow-500',
-        ring: 'ring-yellow-500/30',
-        hex: '#EAB308',
+        badge: 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-[#242424] dark:text-[#D4D4D4] dark:border-[#4A4A4A]',
+        dot: 'bg-neutral-500 dark:bg-[#999999]',
+        text: 'text-neutral-700 dark:text-[#B3B3B3]',
+        bar: 'bg-neutral-500 dark:bg-[#8A8A8A]',
+        ring: 'ring-white/15',
+        hex: '#737373',
       };
     case 'Low':
       return {
-        badge: 'bg-green-500/15 text-green-600 border-green-500/30 dark:bg-green-500/15 dark:text-green-300',
-        dot: 'bg-green-500',
-        text: 'text-green-600 dark:text-green-400',
-        bar: 'bg-green-500',
-        ring: 'ring-green-500/30',
-        hex: '#22C55E',
+        badge: 'bg-neutral-50 text-neutral-600 border-neutral-200 dark:bg-[#1A1A1A] dark:text-[#B3B3B3] dark:border-[#333333]',
+        dot: 'bg-neutral-400 dark:bg-[#666666]',
+        text: 'text-neutral-500 dark:text-[#8A8A8A]',
+        bar: 'bg-neutral-400 dark:bg-[#525252]',
+        ring: 'ring-white/10',
+        hex: '#4A4A4A',
       };
     default:
       return {
-        badge: 'bg-slate-500/15 text-slate-500 border-slate-500/25 dark:text-slate-400',
-        dot: 'bg-slate-400',
-        text: 'text-slate-500 dark:text-slate-400',
-        bar: 'bg-slate-400',
-        ring: 'ring-slate-500/20',
-        hex: '#64748B',
+        badge: 'bg-neutral-100 text-neutral-500 border-neutral-200 dark:bg-[#1A1A1A] dark:text-[#B3B3B3] dark:border-[#333333]',
+        dot: 'bg-neutral-400 dark:bg-[#666666]',
+        text: 'text-neutral-500 dark:text-[#B3B3B3]',
+        bar: 'bg-neutral-400 dark:bg-[#525252]',
+        ring: 'ring-white/10',
+        hex: '#525252',
       };
   }
 }

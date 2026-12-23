@@ -4,28 +4,28 @@
 
 :root {
   /* Light theme tokens */
-  --bg-canvas: 245 247 251;
+  --bg-canvas: 245 245 245;
   --bg-sidebar: 255 255 255;
   --bg-card: 255 255 255;
-  --bg-elevated: 248 250 252;
-  --bg-hover: 241 245 249;
-  --border-subtle: 15 23 42;
-  --border-subtle-alpha: 0.08;
-  --border-strong: 15 23 42;
-  --border-strong-alpha: 0.14;
+  --bg-elevated: 242 242 242;
+  --bg-hover: 235 235 235;
+  --border-subtle: 0 0 0;
+  --border-subtle-alpha: 0.1;
+  --border-strong: 0 0 0;
+  --border-strong-alpha: 0.2;
 }
 
 .dark {
-  /* Premium dark navy/charcoal theme tokens */
-  --bg-canvas: 6 10 22;
-  --bg-sidebar: 8 13 28;
-  --bg-card: 12 18 34;
-  --bg-elevated: 17 24 44;
-  --bg-hover: 24 34 60;
-  --border-subtle: 255 255 255;
-  --border-subtle-alpha: 0.07;
-  --border-strong: 255 255 255;
-  --border-strong-alpha: 0.14;
+  /* Monochromatic dark theme tokens */
+  --bg-canvas: 10 10 10;
+  --bg-sidebar: 0 0 0;
+  --bg-card: 26 26 26;
+  --bg-elevated: 36 36 36;
+  --bg-hover: 46 46 46;
+  --border-subtle: 51 51 51;
+  --border-subtle-alpha: 1;
+  --border-strong: 82 82 82;
+  --border-strong-alpha: 1;
 }
 
 @layer base {
@@ -37,37 +37,37 @@
   }
 
   body {
-    @apply bg-surface-canvas text-slate-900 dark:text-slate-100 transition-colors duration-200;
+    @apply bg-surface-canvas text-neutral-900 dark:text-[#FFFFFF] transition-colors duration-200;
   }
 }
 
 @layer components {
   .gp-card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.07] dark:bg-[#0C1222] dark:shadow-card;
+    @apply rounded-2xl border border-neutral-200 bg-white shadow-sm dark:border-[#333333] dark:bg-[#1A1A1A] dark:shadow-card;
   }
 
   .gp-card-interactive {
-    @apply gp-card transition-all duration-200 hover:border-violet-400/50 hover:shadow-md dark:hover:border-violet-500/30 dark:hover:shadow-card-hover;
+    @apply gp-card transition-all duration-200 hover:border-neutral-400 hover:shadow-md dark:hover:border-[#555555] dark:hover:bg-[#1E1E1E] dark:hover:shadow-card-hover;
   }
 
   .gp-glass {
-    @apply border border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0C1222]/75;
+    @apply border border-neutral-200 bg-white/85 backdrop-blur-xl dark:border-[#333333] dark:bg-[#0A0A0A]/85;
   }
 
   .gp-input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.09] dark:bg-[#090F1E] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500/70 dark:focus:ring-violet-500/20;
+    @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-500 transition-colors focus:border-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 dark:border-[#333333] dark:bg-[#242424] dark:text-[#FFFFFF] dark:placeholder:text-[#8A8A8A] dark:focus:border-[#666666] dark:focus:ring-white/10;
   }
 
   .gp-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow-blue transition-all duration-200 hover:from-blue-500 hover:to-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-white/25 dark:bg-[#FFFFFF] dark:text-[#000000] dark:hover:bg-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .gp-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.09] dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.07] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-white/15 dark:border-[#333333] dark:bg-[#242424] dark:text-[#FFFFFF] dark:hover:bg-[#2E2E2E] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .gp-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-[#B3B3B3] dark:hover:bg-[#242424] dark:hover:text-[#FFFFFF];
   }
 }
 
@@ -82,19 +82,19 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(179, 179, 179, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.38);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* Subtle grid background for landing hero & auth */
 .bg-subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
