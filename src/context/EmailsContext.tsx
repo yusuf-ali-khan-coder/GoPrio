@@ -1,5 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { computeDashboardMetrics, fetchUserEmails } from '../services/emails';
+import {
+  computeDashboardMetrics,
+  fetchUserEmails,
+  updateEmailStatus,
+  type EmailReviewStatus,
+} from '../services/emails';
 import { ANALYSIS_TABLE, EMAILS_TABLE, getSupabaseClient } from '../services/supabase';
 import type { DashboardMetrics, EmailWithAnalysis } from '../types';
 import { useAuth } from './AuthContext';
@@ -14,6 +19,10 @@ interface EmailsContextValue {
   globalSearch: string;
   setGlobalSearch: (q: string) => void;
   refreshEmails: () => Promise<void>;
+  setEmailStatus: (
+    emailId: string,
+    status: EmailReviewStatus
+  ) => Promise<{ ok: boolean; error: string | null }>;
 }
 
 const EmailsContext = createContext<EmailsContextValue | null>(null);
@@ -64,6 +73,28 @@ export const EmailsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   );
 
   const refreshEmails = useCallback(() => loadEmails(false), [loadEmails]);
+
+  const setEmailStatus = useCallback(
+    async (emailId: string, status: EmailReviewStatus) => {
+      if (!user || !configured) {
+        return { ok: false, error: 'You must be signed in to update status.' };
+      }
+
+      const previous = emails;
+      // Optimistic UI update
+      setEmails((curr) =>
+        curr.map((item) => (item.id === emailId ? { ...item, status } : item))
+      );
+
+      const res = await updateEmailStatus(user.id, emailId, status);
+      if (!res.ok) {
+        // Roll back if Supabase rejects the update (e.g., missing UPDATE policy)
+        setEmails(previous);
+      }
+      return res;
+    },
+    [user, configured, emails]
+  );
 
   // Initial fetch when user or configuration changes
   useEffect(() => {
@@ -134,6 +165,7 @@ export const EmailsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         globalSearch,
         setGlobalSearch,
         refreshEmails,
+        setEmailStatus,
       }}
     >
       {children}

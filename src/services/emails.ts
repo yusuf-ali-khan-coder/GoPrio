@@ -239,6 +239,37 @@ export async function fetchEmailById(
   }
 }
 
+export type EmailReviewStatus = 'pending_review' | 'reviewed' | 'completed';
+
+export async function updateEmailStatus(
+  userId: string,
+  emailId: string,
+  nextStatus: EmailReviewStatus
+): Promise<{ ok: boolean; error: string | null }> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { ok: false, error: 'Supabase is not configured.' };
+  }
+
+  try {
+    const { error } = await supabase
+      .from(EMAILS_TABLE)
+      .update({ status: nextStatus })
+      .eq('user_id', userId)
+      .eq('id', emailId);
+
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+    return { ok: true, error: null };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Failed to update email status.',
+    };
+  }
+}
+
 export function computeDashboardMetrics(emails: EmailWithAnalysis[]): DashboardMetrics {
   let criticalCount = 0;
   let highCount = 0;
@@ -274,7 +305,7 @@ export function computeDashboardMetrics(emails: EmailWithAnalysis[]): DashboardM
         break;
     }
 
-    if (analysis.actionRequired) actionRequiredCount += 1;
+    if (analysis.actionRequired && email.status !== 'completed') actionRequiredCount += 1;
     if (analysis.relevantToUserGoals) goalRelevantCount += 1;
     if (analysis.requiresHumanReview) pendingHumanReviewCount += 1;
   }
