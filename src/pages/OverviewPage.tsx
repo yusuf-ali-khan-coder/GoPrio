@@ -181,7 +181,7 @@ export const OverviewPage: React.FC = () => {
               className="lg:col-span-4"
             >
               {hasPriorityData ? (
-                <div className="flex flex-col justify-start gap-5">
+                <div className="flex h-full flex-col gap-5">
                   <div className="h-56 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
@@ -212,7 +212,7 @@ export const OverviewPage: React.FC = () => {
                     </ResponsiveContainer>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="flex flex-1 flex-col justify-center gap-3">
                     {priorityData.map((band) => {
                       const pct =
                         metrics.totalEmails > 0
@@ -221,30 +221,30 @@ export const OverviewPage: React.FC = () => {
                       return (
                         <div
                           key={band.name}
-                          className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs dark:border-white/[0.06] dark:bg-white/[0.02]"
+                          className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs dark:border-white/[0.06] dark:bg-white/[0.02]"
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="flex items-center gap-2.5 font-medium text-slate-600 dark:text-slate-300">
                               <span
                                 className="h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: band.color }}
                               />
                               {band.name}
                             </span>
-                            <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
-                              {band.value}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/[0.06]">
-                              <div
-                                className="h-full rounded-full transition-all duration-500"
-                                style={{ width: `${pct}%`, backgroundColor: band.color }}
-                              />
+                            <div className="flex items-center gap-3">
+                              <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
+                                {pct}%
+                              </span>
+                              <span className="w-6 text-right text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+                                {band.value}
+                              </span>
                             </div>
-                            <span className="w-8 text-right text-[10.5px] tabular-nums text-slate-500 dark:text-slate-400">
-                              {pct}%
-                            </span>
+                          </div>
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/[0.06]">
+                            <div
+                              className="h-full rounded-full transition-all duration-500"
+                              style={{ width: `${pct}%`, backgroundColor: band.color }}
+                            />
                           </div>
                         </div>
                       );
