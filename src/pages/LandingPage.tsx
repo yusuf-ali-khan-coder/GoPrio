@@ -24,49 +24,49 @@ const FEATURES = [
     title: 'AI Email Analysis',
     description:
       'Gemini reads incoming messages to produce neutral summaries, categories, organizations, and general urgency signals.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-blue-400 bg-blue-500/10 ring-blue-500/20',
   },
   {
     icon: Zap,
     title: 'Intelligent Priority Scoring',
     description:
       'Transparent weighted scoring combines Goal Relevance (40%), Urgency (30%), Action Importance (20%), and Interest Match (10%).',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-violet-400 bg-violet-500/10 ring-violet-500/20',
   },
   {
     icon: Target,
     title: 'Personalized Recommendations',
     description:
       'Matches incoming emails against your stated career goals, skills, and interests to highlight what actually moves you forward.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-cyan-400 bg-cyan-500/10 ring-cyan-500/20',
   },
   {
     icon: CalendarClock,
     title: 'Deadline Detection',
     description:
       'Extracts explicit deadlines and important dates directly from email analysis so time-sensitive obligations surface early.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-orange-400 bg-orange-500/10 ring-orange-500/20',
   },
   {
     icon: GitBranch,
     title: 'Conversation Intelligence',
     description:
       'Separates confirmed Gmail thread relationships from possible related messages by sender and subject context.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-emerald-400 bg-emerald-500/10 ring-emerald-500/20',
   },
   {
     icon: Layers,
     title: 'Smart Department Routing',
     description:
       'Recommends the most relevant department, routing confidence score, and suggested owner for structured triage.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-indigo-400 bg-indigo-500/10 ring-indigo-500/20',
   },
   {
     icon: UserCheck,
     title: 'Human Review Recommendations',
     description:
       'Flags sensitive, ambiguous, or high-impact emails that deserve direct human judgment before taking action.',
-    accent: 'text-[#E5E5E5] bg-[#242424] ring-[#333333]',
+    accent: 'text-red-400 bg-red-500/10 ring-red-500/20',
   },
 ];
 
@@ -406,7 +406,7 @@ export const LandingPage: React.FC = () => {
               highlights deadlines, and flags items that warrant human review.
             </p>
             <div className="mt-6 flex items-center gap-2.5 rounded-xl border border-[#333333] bg-white/[0.025] p-3.5 text-xs text-neutral-300">
-              <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-[#E5E5E5]" />
+              <ShieldCheck className="h-4.5 w-4.5 shrink-0 text-emerald-400" />
               <span>
                 Gmail connection is handled securely via backend integration — GoPrio never claims a
                 mailbox is connected until verified.
@@ -420,7 +420,7 @@ export const LandingPage: React.FC = () => {
                 key={benefit}
                 className="flex items-start gap-3 rounded-2xl border border-[#333333] bg-[#141414] p-4"
               >
-                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#E5E5E5]" />
+                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-400" />
                 <p className="text-sm leading-relaxed text-neutral-300">{benefit}</p>
               </div>
             ))}

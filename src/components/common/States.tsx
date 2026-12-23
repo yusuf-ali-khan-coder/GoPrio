@@ -73,7 +73,7 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-[#333333] bg-[#242424] p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FFFFFF] dark:text-[#E5E5E5]" />
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
         <div>
           <p className="text-sm font-semibold text-[#FFFFFF] dark:text-[#E5E5E5]">{title}</p>
           <p className="mt-0.5 text-xs text-[#FFFFFF] dark:text-[#E5E5E5]">{message}</p>
@@ -103,7 +103,7 @@ export const InfoBanner: React.FC<InfoBannerProps> = ({ title, description, acti
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-[#333333] bg-[#242424] p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
-        <Info className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#FFFFFF] dark:text-[#E5E5E5]" />
+        <Info className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-500 dark:text-blue-400" />
         <div>
           <p className="text-xs font-semibold text-[#FFFFFF] dark:text-[#E5E5E5]">{title}</p>
           <p className="mt-0.5 text-xs leading-relaxed text-[#FFFFFF] dark:text-[#E5E5E5]">

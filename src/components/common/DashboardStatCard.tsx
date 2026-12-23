@@ -11,12 +11,12 @@ interface DashboardStatCardProps {
 }
 
 const ACCENT_MAP: Record<NonNullable<DashboardStatCardProps['accent']>, string> = {
-  blue: 'bg-[#242424] text-[#FFFFFF] ring-[#333333]',
-  violet: 'bg-[#242424] text-[#FFFFFF] ring-[#333333]',
-  red: 'bg-[#242424] text-[#FFFFFF] ring-[#4A4A4A]',
-  orange: 'bg-[#242424] text-[#E5E5E5] ring-[#404040]',
-  emerald: 'bg-[#242424] text-[#D4D4D4] ring-[#333333]',
-  amber: 'bg-[#242424] text-[#E5E5E5] ring-[#333333]',
+  blue: 'bg-blue-500/10 text-blue-500 dark:text-blue-400 ring-blue-500/20',
+  violet: 'bg-violet-500/10 text-violet-500 dark:text-violet-400 ring-violet-500/20',
+  red: 'bg-red-500/10 text-red-500 dark:text-red-400 ring-red-500/20',
+  orange: 'bg-orange-500/10 text-orange-500 dark:text-orange-400 ring-orange-500/20',
+  emerald: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 ring-emerald-500/20',
+  amber: 'bg-amber-500/10 text-amber-500 dark:text-amber-400 ring-amber-500/20',
 };
 
 export const DashboardStatCard: React.FC<DashboardStatCardProps> = ({

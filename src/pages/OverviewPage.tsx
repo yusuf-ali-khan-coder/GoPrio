@@ -437,7 +437,7 @@ export const OverviewPage: React.FC = () => {
               {aiInsightSummary ? (
                 <div className="space-y-3">
                   <div className="flex items-start gap-3 rounded-xl border border-[#333333] bg-[#242424] p-3.5">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
                     <p className="text-xs leading-relaxed text-neutral-700 dark:text-[#E5E5E5]">
                       <strong>{aiInsightSummary.analyzedCount}</strong> of{' '}
                       <strong>{metrics.totalEmails}</strong> stored emails include Gemini analysis

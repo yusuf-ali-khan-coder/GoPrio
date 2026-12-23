@@ -38,10 +38,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         >
           {toasts.map((toast) => {
             const iconMap = {
-              success: <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-neutral-900 dark:text-[#FFFFFF]" />,
-              error: <AlertCircle className="h-4.5 w-4.5 shrink-0 text-neutral-900 dark:text-[#FFFFFF]" />,
-              warning: <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-neutral-700 dark:text-[#D4D4D4]" />,
-              info: <Info className="h-4.5 w-4.5 shrink-0 text-neutral-600 dark:text-[#B3B3B3]" />,
+              success: <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-emerald-400" />,
+              error: <AlertCircle className="h-4.5 w-4.5 shrink-0 text-red-400" />,
+              warning: <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-amber-400" />,
+              info: <Info className="h-4.5 w-4.5 shrink-0 text-blue-400" />,
             };
             const borderMap = {
               success: 'border-neutral-300 dark:border-[#4A4A4A]',

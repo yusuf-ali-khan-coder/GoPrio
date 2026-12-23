@@ -65,7 +65,7 @@ export const ConversationsPage: React.FC = () => {
           {/* Confirmed threads */}
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <Link2 className="h-4 w-4 text-[#E5E5E5]" />
+              <Link2 className="h-4 w-4 text-emerald-400" />
               <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">
                 Confirmed Gmail Threads ({threadGroups.length})
               </h2>
@@ -128,7 +128,7 @@ export const ConversationsPage: React.FC = () => {
           {possibleMatches.length > 0 && (
             <section className="space-y-3">
               <div className="flex items-center gap-2">
-                <MessageSquareWarning className="h-4 w-4 text-[#E5E5E5]" />
+                <MessageSquareWarning className="h-4 w-4 text-amber-400" />
                 <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">
                   Possible Related Messages ({possibleMatches.length})
                 </h2>

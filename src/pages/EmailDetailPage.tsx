@@ -52,7 +52,7 @@ const SectionCard: React.FC<SectionCardProps> = ({
         className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-neutral-50/70 dark:hover:bg-[#2A2A2A]"
       >
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#242424] text-[#FFFFFF] ring-1 ring-inset ring-[#333333] dark:text-[#E5E5E5]">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500 ring-1 ring-inset ring-blue-500/20 dark:text-blue-400">
             <Icon className="h-4 w-4" />
           </div>
           <div className="min-w-0">

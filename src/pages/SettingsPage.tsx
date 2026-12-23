@@ -82,7 +82,7 @@ export const SettingsPage: React.FC = () => {
       <section className="gp-card p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <UserCircle2 className="mt-0.5 h-5 w-5 text-[#E5E5E5]" />
+            <UserCircle2 className="mt-0.5 h-5 w-5 text-blue-400" />
             <div>
               <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">Account</h2>
               <p className="mt-0.5 text-xs text-neutral-500 dark:text-[#B3B3B3]">
@@ -110,7 +110,7 @@ export const SettingsPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="flex items-start justify-between gap-3 rounded-xl border border-neutral-200 p-4 dark:border-[#333333] dark:bg-[#1A1A1A]">
             <div className="flex items-start gap-3">
-              <Database className="mt-0.5 h-4.5 w-4.5 text-[#E5E5E5]" />
+              <Database className="mt-0.5 h-4.5 w-4.5 text-emerald-400" />
               <div>
                 <p className="text-xs font-semibold text-neutral-900 dark:text-white">Supabase</p>
                 <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
@@ -133,7 +133,7 @@ export const SettingsPage: React.FC = () => {
 
           <div className="flex items-start justify-between gap-3 rounded-xl border border-[#333333] bg-[#242424] p-4">
             <div className="flex items-start gap-3">
-              <MailWarning className="mt-0.5 h-4.5 w-4.5 text-[#E5E5E5]" />
+              <MailWarning className="mt-0.5 h-4.5 w-4.5 text-amber-400" />
               <div>
                 <p className="text-xs font-semibold text-neutral-900 dark:text-white">
                   Gmail Account Connection
@@ -189,7 +189,7 @@ export const SettingsPage: React.FC = () => {
       {/* Notification Preferences */}
       <section className="gp-card space-y-4 p-6">
         <div className="flex items-start gap-3">
-          <Bell className="mt-0.5 h-5 w-5 text-[#E5E5E5]" />
+          <Bell className="mt-0.5 h-5 w-5 text-violet-400" />
           <div>
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">
               Notification Preferences
@@ -226,7 +226,7 @@ export const SettingsPage: React.FC = () => {
       {/* Privacy */}
       <section className="gp-card p-6">
         <div className="flex items-start gap-3">
-          <Shield className="mt-0.5 h-5 w-5 text-[#E5E5E5]" />
+          <Shield className="mt-0.5 h-5 w-5 text-blue-400" />
           <div className="space-y-1.5 text-xs leading-relaxed text-neutral-600 dark:text-[#B3B3B3]">
             <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">
               Privacy &amp; Security

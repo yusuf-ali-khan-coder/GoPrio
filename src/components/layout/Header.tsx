@@ -158,9 +158,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                       className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-[#2A2A2A]"
                     >
                       {item.analysis?.deadline ? (
-                        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+                        <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
                       ) : (
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-xs font-medium text-neutral-900 dark:text-[#FFFFFF]">

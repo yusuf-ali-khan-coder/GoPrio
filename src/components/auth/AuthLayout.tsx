@@ -48,7 +48,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
             </p>
             <div className="space-y-3 rounded-2xl border border-[#333333] bg-[#1A1A1A] p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
                 <p className="text-xs leading-relaxed text-neutral-300">
                   All user data is scoped to your authenticated Supabase session and protected by
                   Row Level Security policies.

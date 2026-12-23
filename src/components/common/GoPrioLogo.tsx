@@ -17,7 +17,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className={`relative flex shrink-0 items-center justify-center bg-[#FFFFFF] shadow-glow-violet ring-1 ring-white/20 ${boxSize}`}
+        className={`relative flex shrink-0 items-center justify-center bg-gradient-to-br from-blue-500 via-violet-600 to-indigo-600 shadow-glow-violet ${boxSize}`}
       >
         <svg
           width={iconSize}
@@ -25,7 +25,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="text-[#000000]"
+          className="text-white"
         >
           <path
             d="M4 7.5C4 6.11929 5.11929 5 6.5 5H17.5C18.8807 5 20 6.11929 20 7.5V16.5C20 17.8807 18.8807 19 17.5 19H6.5C5.11929 19 4 17.8807 4 16.5V7.5Z"
@@ -39,7 +39,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="18.5" cy="5.5" r="2.75" fill="#000000" stroke="#FFFFFF" strokeWidth="1.2" />
+          <circle cx="18.5" cy="5.5" r="2.75" fill="#38BDF8" stroke="#0A0A0A" strokeWidth="1.2" />
         </svg>
       </div>
       {!collapsed && (
