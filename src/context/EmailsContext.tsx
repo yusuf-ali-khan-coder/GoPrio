@@ -1,5 +1,6 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { computeDashboardMetrics, fetchUserEmails } from '../services/emails';
+import { ANALYSIS_TABLE, EMAILS_TABLE, getSupabaseClient } from '../services/supabase';
 import type { DashboardMetrics, EmailWithAnalysis } from '../types';
 import { useAuth } from './AuthContext';
 
@@ -17,6 +18,8 @@ interface EmailsContextValue {
 
 const EmailsContext = createContext<EmailsContextValue | null>(null);
 
+const AUTO_REFRESH_INTERVAL_MS = 30_000;
+
 export const EmailsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, configured } = useAuth();
   const [emails, setEmails] = useState<EmailWithAnalysis[]>([]);
@@ -25,28 +28,97 @@ export const EmailsProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [warnings, setWarnings] = useState<string[]>([]);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [globalSearch, setGlobalSearch] = useState('');
+  const inFlightRef = useRef(false);
 
-  const refreshEmails = useCallback(async () => {
-    if (!user || !configured) {
-      setEmails([]);
+  const loadEmails = useCallback(
+    async (silent: boolean) => {
+      if (!user || !configured) {
+        setEmails([]);
+        setError(null);
+        setWarnings([]);
+        return;
+      }
+
+      if (inFlightRef.current) return;
+      inFlightRef.current = true;
+
+      if (!silent) {
+        setLoading(true);
+      }
       setError(null);
-      setWarnings([]);
-      return;
+
+      try {
+        const result = await fetchUserEmails(user.id);
+        setEmails(result.emails);
+        setError(result.error);
+        setWarnings(result.warnings);
+        setLastSyncedAt(new Date().toISOString());
+      } finally {
+        inFlightRef.current = false;
+        if (!silent) {
+          setLoading(false);
+        }
+      }
+    },
+    [user, configured]
+  );
+
+  const refreshEmails = useCallback(() => loadEmails(false), [loadEmails]);
+
+  // Initial fetch when user or configuration changes
+  useEffect(() => {
+    void loadEmails(false);
+  }, [loadEmails]);
+
+  // Live updates: Supabase Realtime subscription + 30s silent fallback poll
+  useEffect(() => {
+    if (!user || !configured) return;
+
+    const supabase = getSupabaseClient();
+    const timerId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadEmails(true);
+      }
+    }, AUTO_REFRESH_INTERVAL_MS);
+
+    let channel: ReturnType<NonNullable<typeof supabase>['channel']> | null = null;
+    if (supabase) {
+      channel = supabase
+        .channel(`goprio-live-${user.id}`)
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: EMAILS_TABLE,
+            filter: `user_id=eq.${user.id}`,
+          },
+          () => {
+            void loadEmails(true);
+          }
+        )
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: ANALYSIS_TABLE,
+            filter: `user_id=eq.${user.id}`,
+          },
+          () => {
+            void loadEmails(true);
+          }
+        )
+        .subscribe();
     }
 
-    setLoading(true);
-    setError(null);
-    const result = await fetchUserEmails(user.id);
-    setEmails(result.emails);
-    setError(result.error);
-    setWarnings(result.warnings);
-    setLastSyncedAt(new Date().toISOString());
-    setLoading(false);
-  }, [user, configured]);
-
-  useEffect(() => {
-    refreshEmails();
-  }, [refreshEmails]);
+    return () => {
+      window.clearInterval(timerId);
+      if (supabase && channel) {
+        void supabase.removeChannel(channel);
+      }
+    };
+  }, [user, configured, loadEmails]);
 
   const metrics = useMemo(() => computeDashboardMetrics(emails), [emails]);
 
