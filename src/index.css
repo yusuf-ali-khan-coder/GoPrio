@@ -16,16 +16,16 @@
 }
 
 .dark {
-  /* Premium dark navy/charcoal theme tokens */
-  --bg-canvas: 6 10 22;
-  --bg-sidebar: 8 13 28;
-  --bg-card: 12 18 34;
-  --bg-elevated: 17 24 44;
-  --bg-hover: 24 34 60;
+  /* Black canvas with layered charcoal surfaces */
+  --bg-canvas: 0 0 0;
+  --bg-sidebar: 12 12 12;
+  --bg-card: 20 20 20;
+  --bg-elevated: 30 30 30;
+  --bg-hover: 42 42 42;
   --border-subtle: 255 255 255;
-  --border-subtle-alpha: 0.07;
+  --border-subtle-alpha: 0.1;
   --border-strong: 255 255 255;
-  --border-strong-alpha: 0.14;
+  --border-strong-alpha: 0.18;
 }
 
 @layer base {
@@ -43,7 +43,7 @@
 
 @layer components {
   .gp-card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.07] dark:bg-[#0C1222] dark:shadow-card;
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.1] dark:bg-surface-card dark:shadow-card;
   }
 
   .gp-card-interactive {
@@ -51,11 +51,11 @@
   }
 
   .gp-glass {
-    @apply border border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0C1222]/75;
+    @apply border border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-white/[0.1] dark:bg-surface-card/75;
   }
 
   .gp-input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.09] dark:bg-[#090F1E] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500/70 dark:focus:ring-violet-500/20;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.1] dark:bg-black dark:text-white dark:placeholder:text-slate-400 dark:focus:border-violet-500/70 dark:focus:ring-violet-500/20;
   }
 
   .gp-btn-primary {
@@ -63,7 +63,7 @@
   }
 
   .gp-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.09] dark:bg-white/[0.03] dark:text-slate-200 dark:hover:bg-white/[0.07] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-slate-200 dark:hover:bg-white/[0.1] dark:hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .gp-btn-ghost {
@@ -105,6 +105,27 @@
   .animate-slide-up {
     animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
+  .animate-hero-enter {
+    animation: heroEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-hero-enter-1 {
+    animation-delay: 100ms;
+  }
+  .animate-hero-enter-2 {
+    animation-delay: 200ms;
+  }
+  .animate-hero-enter-3 {
+    animation-delay: 300ms;
+  }
+  .animate-hero-enter-4 {
+    animation-delay: 400ms;
+  }
+  .animate-hero-glow {
+    animation: heroGlow 8s ease-in-out infinite;
+  }
+  .animate-hero-float {
+    animation: heroFloat 7s ease-in-out 1s infinite;
+  }
 }
 
 @keyframes fadeIn {
@@ -120,5 +141,44 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter,
+  .animate-hero-glow,
+  .animate-hero-float {
+    animation: none;
   }
 }

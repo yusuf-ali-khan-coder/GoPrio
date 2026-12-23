@@ -65,7 +65,7 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
-        className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.09] dark:bg-[#090F1E] dark:text-slate-200 dark:focus:border-violet-500/70"
+        className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.1] dark:bg-black dark:text-white dark:focus:border-violet-500/70"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

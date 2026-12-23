@@ -157,7 +157,7 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#050814] text-slate-100">
+    <div className="relative flex min-h-screen flex-col bg-black text-white">
       <div className="pointer-events-none fixed inset-0 bg-subtle-grid opacity-30" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-5">
@@ -220,7 +220,7 @@ export const OnboardingPage: React.FC = () => {
           />
         </div>
 
-        <div className="rounded-2xl border border-white/[0.09] bg-[#0B1120]/95 p-6 shadow-2xl sm:p-8">
+        <div className="rounded-2xl border border-white/[0.1] bg-[#161616]/95 p-6 shadow-2xl sm:p-8">
           {step === 1 && (
             <div className="space-y-5 animate-fade-in">
               <div>

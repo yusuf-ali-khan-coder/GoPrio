@@ -12,10 +12,10 @@ interface AuthLayoutProps {
 
 export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, children, footer }) => {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#050814] text-slate-100">
+    <div className="relative flex min-h-screen flex-col bg-black text-white">
       {/* Subtle background glow & grid */}
       <div className="pointer-events-none fixed inset-0 bg-subtle-grid opacity-40" />
-      <div className="pointer-events-none fixed -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-violet-600/20 to-cyan-500/10 blur-3xl" />
+      <div className="pointer-events-none fixed -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-white/[0.06] via-slate-500/[0.08] to-transparent blur-3xl" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Link to="/" className="transition-opacity hover:opacity-90">
@@ -73,7 +73,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
 
           {/* Right auth card */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.09] bg-[#0B1120]/90 p-7 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div className="rounded-2xl border border-white/[0.1] bg-[#161616]/95 p-7 shadow-2xl backdrop-blur-xl sm:p-8">
               <div className="mb-6">
                 <h1 className="text-2xl font-bold tracking-tight text-white">{title}</h1>
                 <p className="mt-1.5 text-sm text-slate-400">{subtitle}</p>

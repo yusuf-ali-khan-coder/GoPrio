@@ -296,7 +296,7 @@ export const EmailDetailPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <div className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-700 dark:border-white/[0.06] dark:bg-[#070C1A] dark:text-slate-300">
+              <div className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-700 dark:border-white/[0.1] dark:bg-black dark:text-slate-300">
                 {email.bodyText || 'No message body text was stored for this email.'}
               </div>
             </div>

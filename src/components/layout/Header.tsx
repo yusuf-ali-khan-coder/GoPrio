@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6 dark:border-white/[0.07] dark:bg-[#060A16]/80">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6 dark:border-white/[0.1] dark:bg-black/85">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           </button>
 
           {notifOpen && (
-            <div className="animate-fade-in absolute right-0 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.09] dark:bg-[#0D1426]">
+            <div className="animate-fade-in absolute right-0 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.1] dark:bg-surface-card">
               <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">
                   Intelligence Alerts
@@ -196,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           </button>
 
           {profileOpen && (
-            <div className="animate-fade-in absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.09] dark:bg-[#0D1426]">
+            <div className="animate-fade-in absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.1] dark:bg-surface-card">
               <div className="border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
                 <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                   {displayName}

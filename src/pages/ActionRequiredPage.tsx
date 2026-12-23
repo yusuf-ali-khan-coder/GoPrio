@@ -109,7 +109,7 @@ export const ActionRequiredPage: React.FC = () => {
               className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
                 active
                   ? 'border-violet-500/50 bg-violet-500/15 text-violet-600 dark:text-violet-200'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#0C1222] dark:text-slate-400 dark:hover:text-white'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-white/[0.1] dark:bg-surface-card dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <span>{tab.label}</span>

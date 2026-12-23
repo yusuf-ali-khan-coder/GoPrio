@@ -11,7 +11,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
   if (!configured) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#060A16] px-6 text-center text-slate-100">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">
         <GoPrioLogo size="lg" showTagline />
         <div className="mt-8 max-w-md rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6">
           <ShieldAlert className="mx-auto h-8 w-8 text-amber-400" />
@@ -41,7 +41,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#060A16] text-slate-300">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-black text-slate-300">
         <GoPrioLogo size="md" />
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <Loader2 className="h-4 w-4 animate-spin text-violet-400" />

@@ -68,7 +68,7 @@ export const DeadlinesPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/[0.08] dark:bg-[#0C1222]">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-white/[0.1] dark:bg-surface-card">
             <button
               type="button"
               onClick={() => setView('list')}

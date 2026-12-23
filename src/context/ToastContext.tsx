@@ -52,7 +52,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             return (
               <div
                 key={toast.id}
-                className={`animate-slide-up flex items-start gap-3 rounded-xl border bg-white/95 p-3.5 shadow-xl backdrop-blur-md dark:bg-[#0F172A]/95 ${borderMap[toast.variant]}`}
+                className={`animate-slide-up flex items-start gap-3 rounded-xl border bg-white/95 p-3.5 shadow-xl backdrop-blur-md dark:bg-[#1A1A1A]/95 ${borderMap[toast.variant]}`}
               >
                 {iconMap[toast.variant]}
                 <div className="min-w-0 flex-1">

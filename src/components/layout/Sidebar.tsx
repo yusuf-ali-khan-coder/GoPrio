@@ -101,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const content = (
-    <div className="flex h-full flex-col border-r border-slate-200 bg-white dark:border-white/[0.07] dark:bg-[#080D1C]">
+    <div className="flex h-full flex-col border-r border-slate-200 bg-white dark:border-white/[0.1] dark:bg-surface-sidebar">
       {/* Brand */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-4 dark:border-white/[0.06]">
         <NavLink to="/app" onClick={onCloseMobile} className="min-w-0">
