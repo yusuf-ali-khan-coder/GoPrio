@@ -44,17 +44,17 @@ export const LoginPage: React.FC = () => {
       title="Sign in to GoPrio"
       subtitle="Access your prioritized inbox, deadlines, and AI email intelligence."
       footer={
-        <p className="text-center text-xs text-neutral-400">
+        <p className="text-center text-xs text-slate-400">
           Don&apos;t have an account?{' '}
-          <Link to="/signup" className="font-semibold text-[#E5E5E5] hover:text-[#E5E5E5]">
+          <Link to="/signup" className="font-semibold text-blue-400 hover:text-blue-300">
             Create an account
           </Link>
         </p>
       }
     >
       {!configured && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#333333] bg-[#242424] p-3 text-xs text-[#E5E5E5]">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <span>
             Supabase is not configured yet. Add <code className="font-mono">VITE_SUPABASE_URL</code>{' '}
             and <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> to{' '}
@@ -64,19 +64,19 @@ export const LoginPage: React.FC = () => {
       )}
 
       {error && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#333333] bg-[#242424] p-3 text-xs text-[#E5E5E5]">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5E5E5]" />
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div>
-          <label htmlFor="login-email" className="mb-1.5 block text-xs font-medium text-neutral-300">
+          <label htmlFor="login-email" className="mb-1.5 block text-xs font-medium text-slate-300">
             Email address
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
             <input
               id="login-email"
               type="email"
@@ -92,18 +92,18 @@ export const LoginPage: React.FC = () => {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="login-password" className="text-xs font-medium text-neutral-300">
+            <label htmlFor="login-password" className="text-xs font-medium text-slate-300">
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-[#E5E5E5] hover:text-[#E5E5E5]"
+              className="text-xs font-medium text-blue-400 hover:text-blue-300"
             >
               Forgot password?
             </Link>
           </div>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
             <input
               id="login-password"
               type="password"

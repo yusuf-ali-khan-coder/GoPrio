@@ -44,21 +44,21 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               info: <Info className="h-4.5 w-4.5 shrink-0 text-blue-400" />,
             };
             const borderMap = {
-              success: 'border-neutral-300 dark:border-[#4A4A4A]',
-              error: 'border-neutral-400 dark:border-[#666666]',
-              warning: 'border-neutral-300 dark:border-[#404040]',
-              info: 'border-neutral-200 dark:border-[#333333]',
+              success: 'border-emerald-500/30',
+              error: 'border-red-500/30',
+              warning: 'border-amber-500/30',
+              info: 'border-blue-500/30',
             };
             return (
               <div
                 key={toast.id}
-                className={`animate-slide-up flex items-start gap-3 rounded-xl border bg-white/95 p-3.5 shadow-xl backdrop-blur-md dark:bg-[#1A1A1A]/95 ${borderMap[toast.variant]}`}
+                className={`animate-slide-up flex items-start gap-3 rounded-xl border bg-white/95 p-3.5 shadow-xl backdrop-blur-md dark:bg-[#0F172A]/95 ${borderMap[toast.variant]}`}
               >
                 {iconMap[toast.variant]}
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-neutral-900 dark:text-[#FFFFFF]">{toast.title}</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{toast.title}</p>
                   {toast.description && (
-                    <p className="mt-0.5 text-xs leading-relaxed text-neutral-600 dark:text-[#B3B3B3]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {toast.description}
                     </p>
                   )}
@@ -66,7 +66,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 <button
                   type="button"
                   onClick={() => dismissToast(toast.id)}
-                  className="rounded-lg p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-white/10 dark:hover:text-neutral-200"
+                  className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-slate-200"
                   aria-label="Dismiss notification"
                 >
                   <X className="h-4 w-4" />

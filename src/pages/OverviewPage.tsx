@@ -27,10 +27,10 @@ export const OverviewPage: React.FC = () => {
 
   const priorityData = useMemo(
     () => [
-      { name: 'Critical', value: metrics.criticalCount, color: '#FFFFFF' },
-      { name: 'High', value: metrics.highCount, color: '#B3B3B3' },
-      { name: 'Medium', value: metrics.mediumCount, color: '#737373' },
-      { name: 'Low', value: metrics.lowCount, color: '#4A4A4A' },
+      { name: 'Critical', value: metrics.criticalCount, color: '#EF4444' },
+      { name: 'High', value: metrics.highCount, color: '#F97316' },
+      { name: 'Medium', value: metrics.mediumCount, color: '#EAB308' },
+      { name: 'Low', value: metrics.lowCount, color: '#22C55E' },
     ],
     [metrics]
   );
@@ -95,10 +95,10 @@ export const OverviewPage: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Overview
           </h1>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Real-time snapshot calculated exclusively from your stored Supabase email intelligence.
           </p>
         </div>
@@ -201,11 +201,11 @@ export const OverviewPage: React.FC = () => {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#1A1A1A',
+                            backgroundColor: '#0D1426',
                             border: '1px solid rgba(255,255,255,0.1)',
                             borderRadius: 12,
                             fontSize: 12,
-                            color: '#FFFFFF',
+                            color: '#F1F5F9',
                           }}
                         />
                       </PieChart>
@@ -216,16 +216,16 @@ export const OverviewPage: React.FC = () => {
                     {priorityData.map((band) => (
                       <div
                         key={band.name}
-                        className="flex items-center justify-between rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs dark:border-[#333333] dark:bg-[#1A1A1A]"
+                        className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-white/[0.06] dark:bg-white/[0.02]"
                       >
-                        <span className="flex items-center gap-2 text-neutral-600 dark:text-[#D4D4D4]">
+                        <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                           <span
                             className="h-2.5 w-2.5 rounded-full"
                             style={{ backgroundColor: band.color }}
                           />
                           {band.name}
                         </span>
-                        <span className="font-semibold tabular-nums text-neutral-900 dark:text-white">
+                        <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
                           {band.value}
                         </span>
                       </div>
@@ -248,7 +248,7 @@ export const OverviewPage: React.FC = () => {
               action={
                 <Link
                   to="/app/priority-inbox"
-                  className="text-xs font-semibold text-[#FFFFFF] hover:text-[#E5E5E5]"
+                  className="text-xs font-semibold text-blue-500 hover:text-blue-400"
                 >
                   View all
                 </Link>
@@ -273,7 +273,7 @@ export const OverviewPage: React.FC = () => {
               title="Upcoming Deadlines"
               subtitle="Explicit deadlines stored in email analysis"
               action={
-                <Link to="/app/deadlines" className="text-xs font-semibold text-[#FFFFFF] hover:text-[#E5E5E5]">
+                <Link to="/app/deadlines" className="text-xs font-semibold text-blue-500 hover:text-blue-400">
                   All
                 </Link>
               }
@@ -292,13 +292,13 @@ export const OverviewPage: React.FC = () => {
                       key={email.id}
                       type="button"
                       onClick={() => navigate(`/app/emails/${email.id}`)}
-                      className="flex w-full items-start justify-between gap-3 rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-[#333333] dark:border-[#333333] dark:bg-[#1A1A1A]"
+                      className="flex w-full items-start justify-between gap-3 rounded-xl border border-slate-200 p-3 text-left transition-colors hover:border-blue-500/40 dark:border-white/[0.06] dark:bg-white/[0.02]"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-neutral-900 dark:text-white">
+                        <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                           {email.subject}
                         </p>
-                        <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#FFFFFF] dark:text-[#E5E5E5]">
+                        <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-blue-500 dark:text-blue-400">
                           <CalendarClock className="h-3 w-3" />
                           {email.analysis?.deadline}
                         </p>
@@ -316,7 +316,7 @@ export const OverviewPage: React.FC = () => {
               action={
                 <Link
                   to="/app/action-required"
-                  className="text-xs font-semibold text-[#FFFFFF] hover:text-[#E5E5E5]"
+                  className="text-xs font-semibold text-blue-500 hover:text-blue-400"
                 >
                   All
                 </Link>
@@ -336,15 +336,15 @@ export const OverviewPage: React.FC = () => {
                       key={email.id}
                       type="button"
                       onClick={() => navigate(`/app/emails/${email.id}`)}
-                      className="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-[#333333] dark:border-[#333333] dark:bg-[#1A1A1A]"
+                      className="w-full rounded-xl border border-slate-200 p-3 text-left transition-colors hover:border-amber-500/40 dark:border-white/[0.06] dark:bg-white/[0.02]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-xs font-semibold text-neutral-900 dark:text-white">
+                        <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                           {email.subject}
                         </p>
                         <PriorityBadge label={email.analysis?.priorityLabel ?? null} />
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                      <p className="mt-1 line-clamp-2 text-[11px] text-slate-500 dark:text-slate-400">
                         {email.analysis?.recommendedAction || email.analysis?.nextStep || 'Review email details.'}
                       </p>
                     </button>
@@ -371,13 +371,13 @@ export const OverviewPage: React.FC = () => {
                       key={email.id}
                       type="button"
                       onClick={() => navigate(`/app/emails/${email.id}`)}
-                      className="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-[#333333] dark:border-[#333333] dark:bg-[#1A1A1A]"
+                      className="w-full rounded-xl border border-slate-200 p-3 text-left transition-colors hover:border-violet-500/40 dark:border-white/[0.06] dark:bg-white/[0.02]"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-xs font-semibold text-neutral-900 dark:text-white">
+                        <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                           {email.subject}
                         </p>
-                        <span className="shrink-0 text-[11px] font-semibold text-[#E5E5E5] tabular-nums">
+                        <span className="shrink-0 text-[11px] font-semibold text-violet-400 tabular-nums">
                           {email.analysis?.priorityScore ?? '—'}
                         </span>
                       </div>
@@ -386,7 +386,7 @@ export const OverviewPage: React.FC = () => {
                           {email.analysis.matchedGoals.slice(0, 2).map((goal) => (
                             <span
                               key={goal}
-                              className="rounded-md bg-[#242424] px-1.5 py-0.5 text-[10px] font-medium text-[#E5E5E5]"
+                              className="rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-medium text-violet-300"
                             >
                               {goal}
                             </span>
@@ -407,7 +407,7 @@ export const OverviewPage: React.FC = () => {
               subtitle="Most recently received emails in Supabase"
               className="lg:col-span-7"
             >
-              <div className="divide-y divide-neutral-100 dark:divide-[#262626]">
+              <div className="divide-y divide-slate-100 dark:divide-white/[0.05]">
                 {recentActivity.map((email) => (
                   <button
                     key={email.id}
@@ -416,10 +416,10 @@ export const OverviewPage: React.FC = () => {
                     className="flex w-full items-center justify-between gap-3 py-3 text-left transition-colors hover:opacity-80"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-neutral-900 dark:text-white">
+                      <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                         {email.subject}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                         {email.senderName} · {formatRelativeTime(email.receivedAt)}
                       </p>
                     </div>
@@ -436,24 +436,24 @@ export const OverviewPage: React.FC = () => {
             >
               {aiInsightSummary ? (
                 <div className="space-y-3">
-                  <div className="flex items-start gap-3 rounded-xl border border-[#333333] bg-[#242424] p-3.5">
+                  <div className="flex items-start gap-3 rounded-xl border border-blue-500/20 bg-blue-500/10 p-3.5">
                     <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
-                    <p className="text-xs leading-relaxed text-neutral-700 dark:text-[#E5E5E5]">
+                    <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                       <strong>{aiInsightSummary.analyzedCount}</strong> of{' '}
                       <strong>{metrics.totalEmails}</strong> stored emails include Gemini analysis
                       records.
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-neutral-200 p-3 dark:border-[#333333] dark:bg-[#1A1A1A]">
-                      <p className="text-[11px] text-neutral-500 dark:text-[#B3B3B3]">Avg Priority Score</p>
-                      <p className="mt-1 text-lg font-bold tabular-nums text-neutral-900 dark:text-white">
+                    <div className="rounded-xl border border-slate-200 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Avg Priority Score</p>
+                      <p className="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-white">
                         {aiInsightSummary.avgScore ?? '—'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-neutral-200 p-3 dark:border-[#333333] dark:bg-[#1A1A1A]">
-                      <p className="text-[11px] text-neutral-500 dark:text-[#B3B3B3]">Top Category</p>
-                      <p className="mt-1 truncate text-sm font-semibold text-neutral-900 dark:text-white">
+                    <div className="rounded-xl border border-slate-200 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">Top Category</p>
+                      <p className="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-white">
                         {aiInsightSummary.topCategory ?? '—'}
                       </p>
                     </div>

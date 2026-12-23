@@ -62,26 +62,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-neutral-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6 dark:border-[#333333] dark:bg-[#0A0A0A]/80">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6 dark:border-white/[0.07] dark:bg-[#060A16]/80">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="rounded-xl p-2 text-neutral-500 hover:bg-neutral-100 lg:hidden dark:text-[#D4D4D4] dark:hover:bg-[#2A2A2A]"
+          className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-white/[0.06]"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
         </button>
 
         <div className="hidden min-w-0 sm:block">
-          <p className="truncate text-sm font-semibold text-neutral-900 dark:text-white">
+          <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
             Welcome, {displayName}
           </p>
-          <p className="text-[11px] text-neutral-500 dark:text-[#B3B3B3]">{todayLabel}</p>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{todayLabel}</p>
         </div>
 
         <form onSubmit={handleSearchSubmit} className="relative ml-auto hidden w-full max-w-xs md:block lg:ml-6 lg:max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={globalSearch}
@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           type="button"
           onClick={refreshEmails}
           disabled={loading}
-          className="rounded-xl p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50 dark:text-[#B3B3B3] dark:hover:bg-[#2A2A2A] dark:hover:text-white"
+          className="rounded-xl p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
           title="Refresh data from Supabase"
           aria-label="Refresh emails"
         >
@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <button
           type="button"
           onClick={toggleTheme}
-          className="rounded-xl p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-[#B3B3B3] dark:hover:bg-[#2A2A2A] dark:hover:text-white"
+          className="rounded-xl p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           aria-label="Toggle theme"
         >
@@ -122,28 +122,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               setNotifOpen((v) => !v);
               setProfileOpen(false);
             }}
-            className="relative rounded-xl p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-[#B3B3B3] dark:hover:bg-[#2A2A2A] dark:hover:text-white"
+            className="relative rounded-xl p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
             aria-label="Notifications"
           >
             <Bell className="h-4 w-4" />
             {alerts.length > 0 && (
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#FFFFFF] ring-2 ring-white dark:ring-[#0A0A0A]" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#060A16]" />
             )}
           </button>
 
           {notifOpen && (
-            <div className="animate-fade-in absolute right-0 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-[#333333] dark:bg-[#1A1A1A]">
-              <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 dark:border-[#333333]">
-                <p className="text-xs font-semibold text-neutral-900 dark:text-white">
+            <div className="animate-fade-in absolute right-0 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.09] dark:bg-[#0D1426]">
+              <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
+                <p className="text-xs font-semibold text-slate-900 dark:text-white">
                   Intelligence Alerts
                 </p>
-                <span className="text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   {alerts.length} active
                 </span>
               </div>
-              <div className="max-h-80 divide-y divide-neutral-100 overflow-y-auto dark:divide-[#262626]">
+              <div className="max-h-80 divide-y divide-slate-100 overflow-y-auto dark:divide-white/[0.05]">
                 {alerts.length === 0 ? (
-                  <p className="px-4 py-8 text-center text-xs text-neutral-500 dark:text-[#B3B3B3]">
+                  <p className="px-4 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
                     No critical, deadline, or review alerts found in your stored emails.
                   </p>
                 ) : (
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                         setNotifOpen(false);
                         navigate(`/app/emails/${item.id}`);
                       }}
-                      className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-[#2A2A2A]"
+                      className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.04]"
                     >
                       {item.analysis?.deadline ? (
                         <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
@@ -163,10 +163,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-medium text-neutral-900 dark:text-[#FFFFFF]">
+                        <p className="truncate text-xs font-medium text-slate-900 dark:text-slate-100">
                           {item.subject}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                           {item.analysis?.priorityLabel ?? 'Pending'} ·{' '}
                           {item.analysis?.requiresHumanReview
                             ? 'Human review flagged'
@@ -196,12 +196,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           </button>
 
           {profileOpen && (
-            <div className="animate-fade-in absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-[#333333] dark:bg-[#1A1A1A]">
-              <div className="border-b border-neutral-200 px-4 py-3 dark:border-[#333333]">
-                <p className="truncate text-xs font-semibold text-neutral-900 dark:text-white">
+            <div className="animate-fade-in absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-white/[0.09] dark:bg-[#0D1426]">
+              <div className="border-b border-slate-200 px-4 py-3 dark:border-white/[0.07]">
+                <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
                   {displayName}
                 </p>
-                <p className="truncate text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
                   {user?.email}
                 </p>
               </div>
@@ -209,7 +209,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 <Link
                   to="/app/profile"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 dark:text-[#D4D4D4] dark:hover:bg-[#2A2A2A]"
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
                 >
                   <UserCircle2 className="h-4 w-4" />
                   Profile &amp; Goals
@@ -217,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 <Link
                   to="/app/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 dark:text-[#D4D4D4] dark:hover:bg-[#2A2A2A]"
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
                 >
                   <Settings className="h-4 w-4" />
                   Settings
@@ -229,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                     await signOut();
                     navigate('/login', { replace: true });
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-[#242424] dark:text-[#E5E5E5]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-500/10 dark:text-red-400"
                 >
                   <LogOut className="h-4 w-4" />
                   Sign out

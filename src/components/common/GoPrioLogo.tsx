@@ -39,14 +39,14 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="18.5" cy="5.5" r="2.75" fill="#38BDF8" stroke="#0A0A0A" strokeWidth="1.2" />
+          <circle cx="18.5" cy="5.5" r="2.75" fill="#38BDF8" stroke="#080D1C" strokeWidth="1.2" />
         </svg>
       </div>
       {!collapsed && (
         <div className="min-w-0 leading-tight">
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-bold tracking-tight text-neutral-900 dark:text-white ${
+              className={`font-bold tracking-tight text-slate-900 dark:text-white ${
                 size === 'lg' ? 'text-xl' : size === 'sm' ? 'text-[15px]' : 'text-[16px]'
               }`}
             >
@@ -54,7 +54,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
             </span>
           </div>
           {showTagline && (
-            <p className="truncate text-[10.5px] font-medium text-neutral-500 dark:text-[#B3B3B3]">
+            <p className="truncate text-[10.5px] font-medium text-slate-500 dark:text-slate-400">
               Email Intelligence
             </p>
           )}

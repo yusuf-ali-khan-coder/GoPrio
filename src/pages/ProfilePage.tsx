@@ -25,7 +25,7 @@ const ListEditor: React.FC<ListEditorProps> = ({ label, values, onChange, placeh
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-medium text-neutral-700 dark:text-[#D4D4D4]">{label}</label>
+      <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</label>
       <div className="flex gap-2">
         <input
           type="text"
@@ -49,7 +49,7 @@ const ListEditor: React.FC<ListEditorProps> = ({ label, values, onChange, placeh
           {values.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#333333] bg-[#242424] px-2.5 py-1 text-xs font-medium text-[#FFFFFF] dark:text-[#E5E5E5]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-600 dark:text-violet-200"
             >
               {item}
               <button
@@ -101,14 +101,14 @@ export const ProfilePage: React.FC = () => {
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Profile &amp; Goals
           </h1>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Manage the personal context GoPrio uses to evaluate goal relevance and interest match.
           </p>
         </div>
-        <span className="rounded-full border border-neutral-200 bg-white px-3 py-1 text-[11px] font-medium text-neutral-500 dark:border-[#333333] dark:bg-[#1A1A1A] dark:text-[#B3B3B3]">
+        <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-400">
           Storage: {profileSource === 'profiles_table' ? 'Supabase profiles table' : 'Supabase Auth metadata'}
         </span>
       </div>
@@ -123,19 +123,19 @@ export const ProfilePage: React.FC = () => {
       )}
 
       <form onSubmit={handleSave} className="gp-card space-y-6 p-6">
-        <div className="flex items-center gap-4 border-b border-neutral-200 pb-5 dark:border-[#333333]">
+        <div className="flex items-center gap-4 border-b border-slate-200 pb-5 dark:border-white/[0.06]">
           <ProfileAvatar name={form.fullName} email={user?.email} size="lg" />
           <div className="min-w-0">
-            <p className="truncate text-base font-semibold text-neutral-900 dark:text-white">
+            <p className="truncate text-base font-semibold text-slate-900 dark:text-white">
               {form.fullName || 'Your Name'}
             </p>
-            <p className="truncate text-xs text-neutral-500 dark:text-[#B3B3B3]">{user?.email}</p>
+            <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-700 dark:text-[#D4D4D4]">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
               Full name
             </label>
             <input
@@ -148,7 +148,7 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-700 dark:text-[#D4D4D4]">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
               Current role
             </label>
             <input
@@ -162,7 +162,7 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-neutral-700 dark:text-[#D4D4D4]">
+          <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
             Educational or professional background
           </label>
           <textarea
@@ -175,7 +175,7 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-neutral-700 dark:text-[#D4D4D4]">
+          <label className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
             Career goal
           </label>
           <textarea
@@ -214,7 +214,7 @@ export const ProfilePage: React.FC = () => {
           />
         </div>
 
-        <div className="flex justify-end border-t border-neutral-200 pt-5 dark:border-[#333333]">
+        <div className="flex justify-end border-t border-slate-200 pt-5 dark:border-white/[0.06]">
           <button type="submit" disabled={saving} className="gp-btn-primary text-xs sm:text-sm">
             {saving ? (
               <>

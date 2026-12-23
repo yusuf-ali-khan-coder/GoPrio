@@ -17,14 +17,14 @@ export const ActionRequiredPage: React.FC = () => {
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Action Required
           </h1>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Emails flagged as requiring your attention or follow-up.
           </p>
         </div>
-        <span className="text-xs font-medium text-neutral-500 dark:text-[#B3B3B3] tabular-nums">
+        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
           {items.length} action item{items.length === 1 ? '' : 's'}
         </span>
       </div>
@@ -58,13 +58,13 @@ export const ActionRequiredPage: React.FC = () => {
                       <PriorityBadge label={a.priorityLabel} />
                       <PriorityScore score={a.priorityScore} label={a.priorityLabel} size="sm" />
                       {a.deadline && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#242424] px-2.5 py-0.5 text-[11px] font-medium text-[#FFFFFF] dark:text-[#E5E5E5]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-medium text-blue-500 dark:text-blue-300">
                           <CalendarClock className="h-3 w-3" />
                           {a.deadline}
                         </span>
                       )}
                       {a.suggestedOwner && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600 dark:bg-[#242424] dark:text-[#D4D4D4]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
                           <User className="h-3 w-3" />
                           {a.suggestedOwner}
                         </span>
@@ -73,14 +73,14 @@ export const ActionRequiredPage: React.FC = () => {
 
                     <Link
                       to={`/app/emails/${email.id}`}
-                      className="block text-base font-semibold text-neutral-900 transition-colors hover:text-[#FFFFFF] dark:text-white dark:hover:text-[#E5E5E5]"
+                      className="block text-base font-semibold text-slate-900 transition-colors hover:text-blue-500 dark:text-white dark:hover:text-blue-400"
                     >
                       {email.subject}
                     </Link>
 
                     {a.recommendedAction && (
-                      <p className="text-xs leading-relaxed text-neutral-600 dark:text-[#D4D4D4]">
-                        <span className="font-semibold text-neutral-800 dark:text-[#FFFFFF]">
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        <span className="font-semibold text-slate-800 dark:text-slate-100">
                           Recommended action:
                         </span>{' '}
                         {a.recommendedAction}
@@ -88,7 +88,7 @@ export const ActionRequiredPage: React.FC = () => {
                     )}
 
                     {a.requestedActions.length > 0 && (
-                      <ul className="list-disc space-y-0.5 pl-4 text-xs text-neutral-500 dark:text-[#B3B3B3]">
+                      <ul className="list-disc space-y-0.5 pl-4 text-xs text-slate-500 dark:text-slate-400">
                         {a.requestedActions.map((req) => (
                           <li key={req}>{req}</li>
                         ))}

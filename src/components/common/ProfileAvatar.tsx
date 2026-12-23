@@ -14,7 +14,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({ name, email, size 
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full bg-[#242424] font-semibold text-[#FFFFFF] ring-1 ring-[#333333] ${sizeClass}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 font-semibold text-white ring-2 ring-white/10 ${sizeClass}`}
       aria-hidden="true"
     >
       {initials}

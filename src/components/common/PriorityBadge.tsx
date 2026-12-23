@@ -37,7 +37,7 @@ export const PriorityScore: React.FC<PriorityScoreProps> = ({ score, label, size
     return (
       <div className="flex items-baseline gap-1.5">
         <span className={`text-4xl font-bold tracking-tight ${styles.text}`}>{value}</span>
-        <span className="text-sm font-medium text-neutral-500 dark:text-[#B3B3B3]">/ 100</span>
+        <span className="text-sm font-medium text-slate-500 dark:text-slate-400">/ 100</span>
       </div>
     );
   }

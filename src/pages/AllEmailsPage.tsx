@@ -36,14 +36,14 @@ export const AllEmailsPage: React.FC = () => {
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             All Emails
           </h1>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-[#B3B3B3]">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Complete table of emails retrieved from your Supabase account.
           </p>
         </div>
-        <span className="text-xs font-medium text-neutral-500 dark:text-[#B3B3B3] tabular-nums">
+        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
           {rows.length} total
         </span>
       </div>
@@ -77,7 +77,7 @@ export const AllEmailsPage: React.FC = () => {
         <div className="gp-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-xs">
-              <thead className="border-b border-neutral-200 bg-neutral-50 text-[11px] uppercase tracking-wider text-neutral-500 dark:border-[#333333] dark:bg-[#1A1A1A] dark:text-[#B3B3B3]">
+              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Sender</th>
                   <th className="px-4 py-3 font-semibold">Subject</th>
@@ -87,27 +87,27 @@ export const AllEmailsPage: React.FC = () => {
                   <th className="px-4 py-3 font-semibold">Received</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-[#262626]">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05]">
                 {rows.map((email) => (
                   <tr
                     key={email.id}
                     onClick={() => navigate(`/app/emails/${email.id}`)}
-                    className="cursor-pointer transition-colors hover:bg-neutral-50 dark:hover:bg-[#2A2A2A]"
+                    className="cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.03]"
                   >
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-neutral-900 dark:text-[#FFFFFF]">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">
                         {email.senderName}
                       </p>
-                      <p className="max-w-[180px] truncate text-[11px] text-neutral-500 dark:text-[#B3B3B3]">
+                      <p className="max-w-[180px] truncate text-[11px] text-slate-500 dark:text-slate-400">
                         {email.senderEmail}
                       </p>
                     </td>
                     <td className="max-w-[320px] px-4 py-3.5">
-                      <p className="truncate font-medium text-neutral-900 dark:text-white">
+                      <p className="truncate font-medium text-slate-900 dark:text-white">
                         {email.subject}
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 text-neutral-600 dark:text-[#D4D4D4]">
+                    <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
                       {email.analysis?.category || '—'}
                     </td>
                     <td className="px-4 py-3.5">
@@ -120,7 +120,7 @@ export const AllEmailsPage: React.FC = () => {
                         size="sm"
                       />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-neutral-500 dark:text-[#B3B3B3]">
+                    <td className="whitespace-nowrap px-4 py-3.5 text-slate-500 dark:text-slate-400">
                       {formatDate(email.receivedAt)}
                     </td>
                   </tr>

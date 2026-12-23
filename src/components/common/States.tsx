@@ -21,15 +21,15 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50/70 text-center dark:border-[#333333] dark:bg-white/[0.015] ${
+      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 text-center dark:border-white/[0.1] dark:bg-white/[0.015] ${
         compact ? 'px-5 py-8' : 'px-6 py-14'
       }`}
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-neutral-200/70 text-neutral-500 dark:bg-[#242424] dark:text-[#B3B3B3]">
+      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-200/70 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
         <Icon className="h-5 w-5" />
       </div>
-      <h3 className="mt-3.5 text-sm font-semibold text-neutral-900 dark:text-[#FFFFFF]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-neutral-500 dark:text-[#B3B3B3]">
+      <h3 className="mt-3.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-400">
         {description}
       </p>
       {actionLabel && onAction && (
@@ -52,7 +52,7 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({ rows = 4, clas
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-16 w-full animate-pulse rounded-2xl border border-neutral-200/70 bg-neutral-200/50 dark:border-[#333333] dark:bg-[#242424]"
+          className="h-16 w-full animate-pulse rounded-2xl border border-slate-200/70 bg-slate-200/50 dark:border-white/[0.04] dark:bg-white/[0.04]"
         />
       ))}
     </div>
@@ -71,19 +71,19 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#333333] bg-[#242424] p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
         <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
         <div>
-          <p className="text-sm font-semibold text-[#FFFFFF] dark:text-[#E5E5E5]">{title}</p>
-          <p className="mt-0.5 text-xs text-[#FFFFFF] dark:text-[#E5E5E5]">{message}</p>
+          <p className="text-sm font-semibold text-red-700 dark:text-red-300">{title}</p>
+          <p className="mt-0.5 text-xs text-red-600/90 dark:text-red-200/80">{message}</p>
         </div>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#333333] bg-[#242424] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#242424] dark:text-[#E5E5E5]"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/20 dark:text-red-300"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry
@@ -101,12 +101,12 @@ interface InfoBannerProps {
 
 export const InfoBanner: React.FC<InfoBannerProps> = ({ title, description, action }) => {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-[#333333] bg-[#242424] p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-blue-500/25 bg-blue-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
         <Info className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-500 dark:text-blue-400" />
         <div>
-          <p className="text-xs font-semibold text-[#FFFFFF] dark:text-[#E5E5E5]">{title}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#FFFFFF] dark:text-[#E5E5E5]">
+          <p className="text-xs font-semibold text-blue-800 dark:text-blue-200">{title}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-blue-700/85 dark:text-blue-200/75">
             {description}
           </p>
         </div>

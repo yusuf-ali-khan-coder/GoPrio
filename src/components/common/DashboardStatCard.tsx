@@ -35,15 +35,15 @@ export const DashboardStatCard: React.FC<DashboardStatCardProps> = ({
       type={interactive ? 'button' : undefined}
       onClick={onClick}
       className={`gp-card w-full p-5 text-left transition-all duration-200 ${
-        interactive ? 'cursor-pointer hover:border-[#333333] hover:shadow-card-hover' : ''
+        interactive ? 'cursor-pointer hover:border-violet-500/35 hover:shadow-card-hover' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-[#B3B3B3]">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {title}
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-neutral-900 dark:text-white">
+          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-white">
             {value}
           </p>
         </div>
@@ -52,7 +52,7 @@ export const DashboardStatCard: React.FC<DashboardStatCardProps> = ({
         </div>
       </div>
       {subtitle && (
-        <p className="mt-2.5 text-xs text-neutral-500 dark:text-[#B3B3B3] truncate">{subtitle}</p>
+        <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400 truncate">{subtitle}</p>
       )}
     </Wrapper>
   );
