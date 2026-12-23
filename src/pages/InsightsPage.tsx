@@ -251,11 +251,11 @@ export const InsightsPage: React.FC = () => {
               ) : (
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={urgencyData}>
-                      <XAxis dataKey="name" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                    <BarChart data={urgencyData} layout="vertical" margin={{ left: 10 }}>
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#06B6D4" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="count" fill="#06B6D4" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
