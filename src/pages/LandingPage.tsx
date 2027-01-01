@@ -370,8 +370,10 @@ export const LandingPage: React.FC = () => {
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((item) => (
-              <div key={item.step} className="relative rounded-xl border border-white/[0.1] bg-[#151515] p-6">
-                <span className="font-mono text-xs font-semibold text-blue-400">{item.step}</span>
+              <div key={item.step} className="group relative rounded-xl border border-white/[0.1] bg-[#151515] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-blue-400/50">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 font-mono text-xs font-semibold text-blue-300 ring-1 ring-inset ring-blue-500/10 transition-all duration-200 group-hover:-translate-y-1 group-hover:border-blue-400/60 group-hover:shadow-[0_0_24px_rgba(59,130,246,0.28)]">
+                  {item.step}
+                </span>
                 <h3 className="mt-3 text-base font-semibold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.description}</p>
               </div>
@@ -407,9 +409,11 @@ export const LandingPage: React.FC = () => {
             {BENEFITS.map((benefit) => (
               <div
                 key={benefit}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.1] bg-[#151515] p-4"
+                className="group flex items-start gap-3 rounded-xl border border-white/[0.1] bg-[#151515] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-blue-400/50"
               >
-                <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-400" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 ring-1 ring-inset ring-blue-500/10 transition-all duration-200 group-hover:-translate-y-1 group-hover:border-blue-400/60 group-hover:shadow-[0_0_24px_rgba(59,130,246,0.28)]">
+                  <CheckCircle2 className="h-4 w-4 text-blue-400" />
+                </span>
                 <p className="text-sm leading-relaxed text-slate-300">{benefit}</p>
               </div>
             ))}
