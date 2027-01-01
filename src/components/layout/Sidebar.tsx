@@ -80,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className={({ isActive }) =>
           `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-150 ${
             isActive
-              ? 'bg-gradient-to-r from-blue-600/20 to-violet-600/15 text-blue-600 ring-1 ring-inset ring-blue-500/25 dark:text-white dark:ring-violet-500/30'
+              ? 'bg-blue-600/10 text-blue-700 ring-1 ring-inset ring-blue-500/20 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-500/25'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-slate-100'
           } ${collapsed ? 'justify-center px-2' : ''}`
         }

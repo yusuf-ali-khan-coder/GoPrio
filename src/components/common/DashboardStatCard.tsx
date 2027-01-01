@@ -12,7 +12,7 @@ interface DashboardStatCardProps {
 
 const ACCENT_MAP: Record<NonNullable<DashboardStatCardProps['accent']>, string> = {
   blue: 'bg-blue-500/10 text-blue-500 dark:text-blue-400 ring-blue-500/20',
-  violet: 'bg-violet-500/10 text-violet-500 dark:text-violet-400 ring-violet-500/20',
+  violet: 'bg-blue-500/10 text-blue-500 dark:text-blue-400 ring-blue-500/20',
   red: 'bg-red-500/10 text-red-500 dark:text-red-400 ring-red-500/20',
   orange: 'bg-orange-500/10 text-orange-500 dark:text-orange-400 ring-orange-500/20',
   emerald: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 ring-emerald-500/20',
@@ -34,8 +34,8 @@ export const DashboardStatCard: React.FC<DashboardStatCardProps> = ({
     <Wrapper
       type={interactive ? 'button' : undefined}
       onClick={onClick}
-      className={`gp-card w-full p-5 text-left transition-all duration-200 ${
-        interactive ? 'cursor-pointer hover:border-violet-500/35 hover:shadow-card-hover' : ''
+      className={`gp-card w-full p-4 text-left transition-colors duration-200 ${
+        interactive ? 'cursor-pointer hover:border-blue-500/35' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">

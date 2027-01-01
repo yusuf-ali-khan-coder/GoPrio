@@ -17,7 +17,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className={`relative flex shrink-0 items-center justify-center bg-gradient-to-br from-blue-500 via-violet-600 to-indigo-600 shadow-glow-violet ${boxSize}`}
+        className={`relative flex shrink-0 items-center justify-center bg-blue-600 ${boxSize}`}
       >
         <svg
           width={iconSize}

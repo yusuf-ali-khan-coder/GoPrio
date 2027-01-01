@@ -18,7 +18,7 @@ export const AppLayout: React.FC = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-7 sm:px-6 lg:px-8">
           <Outlet />
         </main>
       </div>

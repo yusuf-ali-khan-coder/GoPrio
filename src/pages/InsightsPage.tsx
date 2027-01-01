@@ -158,12 +158,6 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={volumeByDate}>
-                      <defs>
-                        <linearGradient id="gpVolGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.35} />
-                          <stop offset="95%" stopColor="#7C3AED" stopOpacity={0} />
-                        </linearGradient>
-                      </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
                       <XAxis dataKey="date" tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
@@ -173,7 +167,8 @@ export const InsightsPage: React.FC = () => {
                         dataKey="count"
                         stroke="#6366F1"
                         strokeWidth={2}
-                        fill="url(#gpVolGrad)"
+                        fill="#3B82F6"
+                        fillOpacity={0.35}
                       />
                     </AreaChart>
                   </ResponsiveContainer>

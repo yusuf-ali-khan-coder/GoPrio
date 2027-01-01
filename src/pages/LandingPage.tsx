@@ -31,7 +31,7 @@ const FEATURES = [
     title: 'Intelligent Priority Scoring',
     description:
       'Transparent weighted scoring combines Goal Relevance (40%), Urgency (30%), Action Importance (20%), and Interest Match (10%).',
-    accent: 'text-violet-400 bg-violet-500/10 ring-violet-500/20',
+    accent: 'text-blue-400 bg-blue-500/10 ring-blue-500/20',
   },
   {
     icon: Target,
@@ -59,7 +59,7 @@ const FEATURES = [
     title: 'Smart Department Routing',
     description:
       'Recommends the most relevant department, routing confidence score, and suggested owner for structured triage.',
-    accent: 'text-indigo-400 bg-indigo-500/10 ring-indigo-500/20',
+    accent: 'text-blue-400 bg-blue-500/10 ring-blue-500/20',
   },
   {
     icon: UserCheck,
@@ -113,7 +113,7 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.1] bg-black/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-black/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link to="/" className="shrink-0">
             <GoPrioLogo showTagline={false} />
@@ -201,28 +201,25 @@ export const LandingPage: React.FC = () => {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-subtle-grid opacity-35" />
-        <div className="animate-hero-glow pointer-events-none absolute left-1/2 top-0 h-[440px] w-[780px] -translate-x-1/2 rounded-full bg-gradient-to-b from-white/[0.08] via-slate-500/[0.06] to-transparent blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 text-center sm:px-8 sm:pt-24">
-          <div className="animate-hero-enter mx-auto inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-medium text-blue-300">
+        <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-16 sm:px-8 sm:pt-20 lg:pb-28">
+          <div className="animate-hero-enter inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-slate-300">
             <Sparkles className="h-3.5 w-3.5" />
             AI-Powered Email Prioritization &amp; Intelligence
           </div>
 
-          <h1 className="animate-hero-enter animate-hero-enter-1 mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
+          <h1 className="animate-hero-enter animate-hero-enter-1 mt-6 max-w-4xl text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl sm:leading-[1.02] lg:text-[76px]">
             Your Inbox Deserves{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-blue-400">
               Intelligence.
             </span>
           </h1>
 
-          <p className="animate-hero-enter animate-hero-enter-2 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p className="animate-hero-enter animate-hero-enter-2 mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
             GoPrio uses AI to understand your emails, identify what matters, and prioritize your
             next move.
           </p>
 
-          <div className="animate-hero-enter animate-hero-enter-3 mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <div className="animate-hero-enter animate-hero-enter-3 mt-8 flex flex-col items-start gap-3 sm:flex-row">
             <Link to={user ? '/app' : '/signup'} className="gp-btn-primary w-full px-6 py-3 text-sm sm:w-auto">
               Get Started
               <ArrowRight className="h-4 w-4" />
@@ -233,8 +230,8 @@ export const LandingPage: React.FC = () => {
           </div>
 
           {/* Product Preview Mockup (explicitly labeled as UI preview) */}
-          <div className="animate-hero-enter animate-hero-enter-4 mx-auto mt-16 max-w-5xl">
-            <div className="animate-hero-float overflow-hidden rounded-2xl border border-white/[0.1] bg-[#151515]/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="animate-hero-enter animate-hero-enter-4 mt-16 max-w-6xl">
+            <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-[#111111] shadow-2xl shadow-black/40 backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
@@ -252,8 +249,8 @@ export const LandingPage: React.FC = () => {
               <div className="grid grid-cols-1 gap-4 p-5 text-left lg:grid-cols-12 sm:p-6">
                 {/* Left mockup sidebar summary */}
                 <div className="space-y-2.5 lg:col-span-3">
-                  <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                  <div className="rounded-lg border border-blue-500/20 bg-blue-500/[0.08] p-3">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">
                       Priority Formula
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-300">
@@ -371,7 +368,7 @@ export const LandingPage: React.FC = () => {
       <section id="how-it-works" className="border-y border-white/[0.06] bg-white/[0.015] py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
               How It Works
             </p>
             <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -381,7 +378,7 @@ export const LandingPage: React.FC = () => {
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((item) => (
-              <div key={item.step} className="relative rounded-2xl border border-white/[0.1] bg-[#151515] p-6">
+              <div key={item.step} className="relative rounded-xl border border-white/[0.1] bg-[#151515] p-6">
                 <span className="font-mono text-xs font-semibold text-blue-400">{item.step}</span>
                 <h3 className="mt-3 text-base font-semibold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.description}</p>
@@ -418,7 +415,7 @@ export const LandingPage: React.FC = () => {
             {BENEFITS.map((benefit) => (
               <div
                 key={benefit}
-                className="flex items-start gap-3 rounded-2xl border border-white/[0.1] bg-[#151515] p-4"
+                className="flex items-start gap-3 rounded-xl border border-white/[0.1] bg-[#151515] p-4"
               >
                 <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-blue-400" />
                 <p className="text-sm leading-relaxed text-slate-300">{benefit}</p>
@@ -430,7 +427,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Final CTA */}
       <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] bg-gradient-to-br from-slate-700/30 via-[#171717] to-slate-900/30 px-6 py-14 text-center sm:px-12">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111111] px-6 py-14 text-center sm:px-12">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Ready to prioritize what actually matters?
           </h2>

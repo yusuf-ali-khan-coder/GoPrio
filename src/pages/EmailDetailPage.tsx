@@ -503,25 +503,25 @@ export const EmailDetailPage: React.FC = () => {
                   label="Goal Relevance"
                   weight="40%"
                   score={analysis.goalRelevanceScore}
-                  colorClass="bg-gradient-to-r from-violet-600 to-violet-400"
+                  colorClass="bg-violet-600"
                 />
                 <ScoreProgressBar
                   label="Urgency"
                   weight="30%"
                   score={analysis.urgencyScore}
-                  colorClass="bg-gradient-to-r from-orange-600 to-amber-400"
+                  colorClass="bg-orange-600"
                 />
                 <ScoreProgressBar
                   label="Action Importance"
                   weight="20%"
                   score={analysis.actionImportanceScore}
-                  colorClass="bg-gradient-to-r from-blue-600 to-cyan-400"
+                  colorClass="bg-blue-600"
                 />
                 <ScoreProgressBar
                   label="Interest Match"
                   weight="10%"
                   score={analysis.interestMatchScore}
-                  colorClass="bg-gradient-to-r from-emerald-600 to-teal-400"
+                  colorClass="bg-emerald-600"
                 />
 
                 {analysis.priorityExplanation && (

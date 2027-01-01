@@ -13,7 +13,7 @@ export const ScoreProgressBar: React.FC<ScoreProgressBarProps> = ({
   label,
   score,
   weight,
-  colorClass = 'bg-gradient-to-r from-blue-500 to-violet-500',
+  colorClass = 'bg-blue-500',
   description,
 }) => {
   const hasScore = typeof score === 'number' && !Number.isNaN(score);

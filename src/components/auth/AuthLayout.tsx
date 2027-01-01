@@ -15,7 +15,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
     <div className="relative flex min-h-screen flex-col bg-black text-white">
       {/* Subtle background glow & grid */}
       <div className="pointer-events-none fixed inset-0 bg-subtle-grid opacity-40" />
-      <div className="pointer-events-none fixed -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-white/[0.06] via-slate-500/[0.08] to-transparent blur-3xl" />
+      <div className="pointer-events-none fixed -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-white/[0.06] blur-3xl" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5">
         <Link to="/" className="transition-opacity hover:opacity-90">
@@ -34,7 +34,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
         <div className="grid w-full max-w-4xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left editorial panel */}
           <div className="hidden space-y-6 lg:col-span-5 lg:block">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
               <Sparkles className="h-3.5 w-3.5" />
               Supabase Authenticated Access
             </div>

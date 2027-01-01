@@ -36,6 +36,10 @@
     scroll-behavior: smooth;
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
   body {
     @apply bg-surface-canvas text-slate-900 dark:text-slate-100 transition-colors duration-200;
   }
@@ -43,11 +47,11 @@
 
 @layer components {
   .gp-card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/[0.1] dark:bg-surface-card dark:shadow-card;
+    @apply rounded-xl border border-slate-200/80 bg-white dark:border-white/[0.1] dark:bg-surface-card;
   }
 
   .gp-card-interactive {
-    @apply gp-card transition-all duration-200 hover:border-violet-400/50 hover:shadow-md dark:hover:border-violet-500/30 dark:hover:shadow-card-hover;
+    @apply gp-card transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/50 dark:hover:border-blue-500/30;
   }
 
   .gp-glass {
@@ -55,11 +59,11 @@
   }
 
   .gp-input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.1] dark:bg-black dark:text-white dark:placeholder:text-slate-400 dark:focus:border-violet-500/70 dark:focus:ring-violet-500/20;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-white/[0.1] dark:bg-black dark:text-white dark:placeholder:text-slate-400 dark:focus:border-blue-500/70 dark:focus:ring-blue-500/20;
   }
 
   .gp-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow-blue transition-all duration-200 hover:from-blue-500 hover:to-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .gp-btn-secondary {
@@ -92,10 +96,7 @@
 
 /* Subtle grid background for landing hero & auth */
 .bg-subtle-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: none;
 }
 
 @layer utilities {
@@ -119,12 +120,6 @@
   }
   .animate-hero-enter-4 {
     animation-delay: 400ms;
-  }
-  .animate-hero-glow {
-    animation: heroGlow 8s ease-in-out infinite;
-  }
-  .animate-hero-float {
-    animation: heroFloat 7s ease-in-out 1s infinite;
   }
 }
 
@@ -155,30 +150,8 @@
   }
 }
 
-@keyframes heroGlow {
-  0%, 100% {
-    opacity: 0.7;
-    transform: translateX(-50%) scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.04);
-  }
-}
-
-@keyframes heroFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-enter,
-  .animate-hero-glow,
-  .animate-hero-float {
+  .animate-hero-enter {
     animation: none;
   }
 }

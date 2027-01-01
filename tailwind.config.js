@@ -46,7 +46,6 @@ export default {
       boxShadow: {
         'card': '0 1px 2px 0 rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04)',
         'card-hover': '0 8px 24px -8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(139, 92, 246, 0.25)',
-        'glow-violet': '0 0 28px -6px rgba(124, 58, 237, 0.45)',
         'glow-blue': '0 0 28px -6px rgba(59, 130, 246, 0.4)',
       },
     },
