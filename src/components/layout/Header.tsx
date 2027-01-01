@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line-subtle bg-surface-canvas/90 px-4 backdrop-blur-xl sm:px-6 dark:border-white/[0.1] dark:bg-surface-canvas/90">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6 dark:border-white/[0.1] dark:bg-black/85">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"

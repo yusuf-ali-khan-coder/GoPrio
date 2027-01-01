@@ -46,16 +46,16 @@ export const ForgotPasswordPage: React.FC = () => {
       {sent ? (
         <div className="space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
           <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
-          <h2 className="text-sm font-semibold text-slate-950">Recovery email sent</h2>
-          <p className="text-xs leading-relaxed text-emerald-900/80">
-            If an account exists for <span className="font-semibold text-slate-950">{email}</span>, you
+          <h2 className="text-sm font-semibold text-white">Recovery email sent</h2>
+          <p className="text-xs leading-relaxed text-emerald-100/80">
+            If an account exists for <span className="font-semibold text-white">{email}</span>, you
             will receive a link to set a new password shortly.
           </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {error && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
+            <div className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
               <span>{error}</span>
             </div>

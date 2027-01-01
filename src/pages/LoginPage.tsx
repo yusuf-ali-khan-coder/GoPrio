@@ -53,7 +53,7 @@ export const LoginPage: React.FC = () => {
       }
     >
       {!configured && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900">
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <span>
             Supabase is not configured yet. Add <code className="font-mono">VITE_SUPABASE_URL</code>{' '}
@@ -64,7 +64,7 @@ export const LoginPage: React.FC = () => {
       )}
 
       {error && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <span>{error}</span>
         </div>

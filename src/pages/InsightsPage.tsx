@@ -19,11 +19,11 @@ import { ChartCard } from '../components/common/ChartCard';
 import { EmptyState, ErrorBanner, LoadingSkeleton } from '../components/common/States';
 
 const CHART_TOOLTIP_STYLE = {
-  backgroundColor: '#FAF8F1',
-  border: '1px solid rgba(52,67,47,0.16)',
+  backgroundColor: '#0D1426',
+  border: '1px solid rgba(255,255,255,0.1)',
   borderRadius: 12,
   fontSize: 12,
-  color: '#191F18',
+  color: '#F1F5F9',
 };
 
 function countBy(values: Array<string | null | undefined>): Array<{ name: string; count: number }> {
@@ -66,7 +66,7 @@ export const InsightsPage: React.FC = () => {
       { name: 'Critical', value: metrics.criticalCount, color: '#EF4444' },
       { name: 'High', value: metrics.highCount, color: '#F97316' },
       { name: 'Medium', value: metrics.mediumCount, color: '#EAB308' },
-      { name: 'Low', value: metrics.lowCount, color: '#365A31' },
+      { name: 'Low', value: metrics.lowCount, color: '#22C55E' },
     ],
     [metrics]
   );
@@ -158,17 +158,17 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={volumeByDate}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(52,67,47,0.12)" />
-                      <XAxis dataKey="date" tick={{ fill: '#6D6F61', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#6D6F61', fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
+                      <XAxis dataKey="date" tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                       <Area
                         type="monotone"
                         dataKey="count"
-                        stroke="#365A31"
+                        stroke="#6366F1"
                         strokeWidth={2}
-                        fill="#587B42"
-                        fillOpacity={0.14}
+                        fill="#3B82F6"
+                        fillOpacity={0.35}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -213,10 +213,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={categoryData} layout="vertical" margin={{ left: 10 }}>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#6D6F61', fontSize: 11 }} />
-                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#6D6F61', fontSize: 11 }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#365A31" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="count" fill="#7C3AED" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -230,10 +230,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={departmentData} layout="vertical" margin={{ left: 10 }}>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#6D6F61', fontSize: 11 }} />
-                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#6D6F61', fontSize: 11 }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#587B42" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="count" fill="#3B82F6" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -247,10 +247,10 @@ export const InsightsPage: React.FC = () => {
                 <div className="h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={urgencyData} layout="vertical" margin={{ left: 10 }}>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#6D6F61', fontSize: 11 }} />
-                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#6D6F61', fontSize: 11 }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <YAxis type="category" dataKey="name" width={96} tick={{ fill: '#94A3B8', fontSize: 11 }} />
                       <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
-                      <Bar dataKey="count" fill="#7F9D66" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="count" fill="#06B6D4" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
