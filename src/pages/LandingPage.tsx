@@ -233,16 +233,8 @@ export const LandingPage: React.FC = () => {
           <div className="animate-hero-enter animate-hero-enter-4 mt-16 max-w-6xl">
             <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-[#111111] shadow-2xl shadow-black/40 backdrop-blur-xl">
               <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
-                </div>
                 <span className="text-[11px] font-medium text-slate-400">
                   GoPrio Workspace — Illustrative Interface Preview
-                </span>
-                <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-slate-300">
-                  40 / 30 / 20 / 10 Scoring
                 </span>
               </div>
 
