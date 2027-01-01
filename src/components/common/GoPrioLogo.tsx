@@ -39,7 +39,7 @@ export const GoPrioLogo: React.FC<GoPrioLogoProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="18.5" cy="5.5" r="2.75" fill="#38BDF8" stroke="#080D1C" strokeWidth="1.2" />
+          <circle cx="18.5" cy="5.5" r="2.75" fill="#D9E5CA" stroke="#24351F" strokeWidth="1.2" />
         </svg>
       </div>
       {!collapsed && (

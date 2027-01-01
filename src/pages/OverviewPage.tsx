@@ -30,7 +30,7 @@ export const OverviewPage: React.FC = () => {
       { name: 'Critical', value: metrics.criticalCount, color: '#EF4444' },
       { name: 'High', value: metrics.highCount, color: '#F97316' },
       { name: 'Medium', value: metrics.mediumCount, color: '#EAB308' },
-      { name: 'Low', value: metrics.lowCount, color: '#22C55E' },
+      { name: 'Low', value: metrics.lowCount, color: '#365A31' },
     ],
     [metrics]
   );
@@ -201,11 +201,11 @@ export const OverviewPage: React.FC = () => {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#0D1426',
-                            border: '1px solid rgba(255,255,255,0.1)',
+                            backgroundColor: '#FAF8F1',
+                            border: '1px solid rgba(52,67,47,0.16)',
                             borderRadius: 12,
                             fontSize: 12,
-                            color: '#F1F5F9',
+                            color: '#191F18',
                           }}
                         />
                       </PieChart>

@@ -78,9 +78,9 @@ export const SignupPage: React.FC = () => {
       {confirmationSent ? (
         <div className="space-y-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
           <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-400" />
-          <h2 className="text-base font-semibold text-white">Check your email</h2>
-          <p className="text-xs leading-relaxed text-emerald-100/80">
-            We sent a confirmation link to <span className="font-semibold text-white">{email}</span>.
+          <h2 className="text-base font-semibold text-slate-950">Check your email</h2>
+          <p className="text-xs leading-relaxed text-emerald-900/80">
+            We sent a confirmation link to <span className="font-semibold text-slate-950">{email}</span>.
             Confirm your email address and sign in to complete onboarding.
           </p>
           <Link to="/login" className="gp-btn-primary inline-flex text-xs">
@@ -90,7 +90,7 @@ export const SignupPage: React.FC = () => {
       ) : (
         <>
           {!configured && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <span>
                 Supabase is not configured yet. Add{' '}
@@ -102,7 +102,7 @@ export const SignupPage: React.FC = () => {
           )}
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
               <span>{error}</span>
             </div>

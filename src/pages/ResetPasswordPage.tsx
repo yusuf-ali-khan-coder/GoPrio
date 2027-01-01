@@ -57,13 +57,13 @@ export const ResetPasswordPage: React.FC = () => {
       {done ? (
         <div className="space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
           <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
-          <p className="text-sm font-semibold text-white">Password updated</p>
-          <p className="text-xs text-emerald-100/80">Redirecting you to your workspace…</p>
+          <p className="text-sm font-semibold text-slate-950">Password updated</p>
+          <p className="text-xs text-emerald-900/80">Redirecting you to your workspace…</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {error && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+            <div className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
               <span>{error}</span>
             </div>
