@@ -344,8 +344,8 @@ export const LandingPage: React.FC = () => {
           {FEATURES.map((feat) => {
             const Icon = feat.icon;
             return (
-              <div key={feat.title} className="gp-card-interactive p-6">
-                <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-inset ${feat.accent}`}>
+              <div key={feat.title} className="gp-card-interactive group p-6">
+                <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-inset transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_0_24px_rgba(59,130,246,0.28)] group-hover:ring-blue-400/60 ${feat.accent}`}>
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-white">{feat.title}</h3>
